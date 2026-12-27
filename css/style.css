@@ -1,0 +1,894 @@
+/* =========================================
+   SAVANNAH TABLE
+   Tropical Mango Restaurant Website
+========================================= */
+
+
+/* GOOGLE FONTS */
+
+:root {
+
+    --mango: #FFC928;
+    --orange: #FF6B35;
+    --coral: #F94144;
+    --cream: #FFF4D6;
+    --cocoa: #45251B;
+
+    --font-main: 'DM Sans', sans-serif;
+    --font-heading: 'Playfair Display', serif;
+
+}
+
+
+/* GLOBAL RESET */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+
+body {
+
+    font-family: var(--font-main);
+    color: var(--cream);
+    overflow-x: hidden;
+
+}
+
+
+body.menu-open {
+
+    overflow: hidden;
+
+}
+
+
+a {
+
+    text-decoration: none;
+    color: inherit;
+
+}
+
+
+button {
+
+    font-family: inherit;
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    background: var(--cocoa);
+
+}
+
+
+/* BACKGROUND SLIDES */
+
+.hero-slides {
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+}
+
+
+.hero-slide {
+
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+
+    opacity: 0;
+
+    transform: scale(1.08);
+
+    transition:
+        opacity 1.5s ease-in-out,
+        transform 7s ease;
+
+}
+
+
+.hero-slide.active {
+
+    opacity: 1;
+    transform: scale(1);
+
+}
+
+
+/* DARK IMAGE OVERLAY */
+
+.hero-overlay {
+
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(35, 17, 10, 0.88) 0%,
+            rgba(35, 17, 10, 0.58) 48%,
+            rgba(35, 17, 10, 0.18) 100%
+        );
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.main-header {
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding: 28px 7%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+
+}
+
+
+/* RESTAURANT IMAGE LOGO */
+
+.logo {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    position: relative;
+    z-index: 11;
+
+    width: auto;
+    min-width: 0;
+
+}
+
+
+.logo img {
+
+    display: block;
+
+    width: 100px;
+    height: 100px;
+
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+
+    flex-shrink: 0;
+
+}
+
+
+/* HAMBURGER BUTTON */
+
+.menu-toggle {
+
+    width: 55px;
+    height: 55px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--mango);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 6px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.menu-toggle:hover {
+
+    background: var(--orange);
+    transform: rotate(90deg);
+
+}
+
+
+.menu-toggle span {
+
+    display: block;
+
+    width: 21px;
+    height: 2px;
+
+    background: var(--cocoa);
+
+    border-radius: 5px;
+
+    transition: 0.3s ease;
+
+}
+
+
+/* =========================================
+   NAVIGATION PANEL
+========================================= */
+
+.navigation-panel {
+
+    position: fixed;
+
+    top: 0;
+    right: -420px;
+
+    width: 390px;
+    max-width: 90%;
+
+    height: 100vh;
+
+    background: var(--cream);
+    color: var(--cocoa);
+
+    z-index: 30;
+
+    padding: 35px 35px;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: right 0.45s ease;
+
+}
+
+
+.navigation-panel.active {
+
+    right: 0;
+
+}
+
+
+/* MENU HEADER */
+
+.menu-header {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 35px;
+
+    border-bottom: 1px solid rgba(69, 37, 27, 0.15);
+
+}
+
+
+.menu-brand {
+
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+}
+
+
+.menu-brand span {
+
+    color: var(--orange);
+
+}
+
+
+.menu-close {
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: var(--coral);
+    color: white;
+
+    font-size: 27px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.menu-close:hover {
+
+    background: var(--cocoa);
+    transform: rotate(90deg);
+
+}
+
+
+/* MENU LINKS */
+
+.menu-links {
+
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 35px;
+
+}
+
+
+.menu-links a {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 17px 0;
+
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 600;
+
+    border-bottom: 1px solid rgba(69, 37, 27, 0.12);
+
+    transition: 0.3s ease;
+
+}
+
+
+.menu-links a span {
+
+    font-family: var(--font-main);
+    font-size: 11px;
+    font-weight: 700;
+
+    color: var(--orange);
+
+}
+
+
+.menu-links a:hover,
+.menu-links a.active {
+
+    color: var(--orange);
+    padding-left: 10px;
+
+}
+
+
+/* MENU FOOTER */
+
+.menu-footer {
+
+    margin-top: auto;
+
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(69, 37, 27, 0.15);
+
+}
+
+
+.menu-footer p {
+
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-style: italic;
+
+    margin-bottom: 12px;
+
+}
+
+
+.menu-footer span {
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: var(--orange);
+
+}
+
+
+/* MENU BACKDROP */
+
+.menu-backdrop {
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    z-index: 20;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.4s ease;
+
+}
+
+
+.menu-backdrop.active {
+
+    opacity: 1;
+    visibility: visible;
+
+}
+
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.hero-content {
+
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 900px;
+
+    padding: 0 7%;
+
+    top: 50%;
+    transform: translateY(-45%);
+
+}
+
+
+.hero-label {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--mango);
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.hero-label span {
+
+    width: 30px;
+    height: 2px;
+
+    background: var(--orange);
+
+}
+
+
+.hero-content h1 {
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(45px, 6vw, 82px);
+
+    line-height: 1.12;
+
+    font-weight: 700;
+
+    color: var(--cream);
+
+    margin-bottom: 25px;
+
+}
+
+
+.hero-content h1 span {
+
+    color: var(--mango);
+
+}
+
+
+.hero-content > p {
+
+    max-width: 550px;
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    color: rgba(255, 244, 214, 0.9);
+
+    margin-bottom: 35px;
+
+}
+
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.btn-primary,
+.btn-secondary {
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 54px;
+
+    padding: 0 27px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    border-radius: 4px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.btn-primary {
+
+    background: var(--mango);
+    color: var(--cocoa);
+
+}
+
+
+.btn-primary:hover {
+
+    background: var(--orange);
+    color: white;
+
+    transform: translateY(-4px);
+
+}
+
+
+.btn-secondary {
+
+    border: 2px solid var(--cream);
+    color: var(--cream);
+
+}
+
+
+.btn-secondary:hover {
+
+    background: var(--cream);
+    color: var(--cocoa);
+
+    transform: translateY(-4px);
+
+}
+
+
+/* =========================================
+   SLIDE INDICATORS
+========================================= */
+
+.slide-indicators {
+
+    position: absolute;
+
+    right: 7%;
+    bottom: 120px;
+
+    z-index: 5;
+
+    display: flex;
+    gap: 10px;
+
+}
+
+
+.slide-dot {
+
+    width: 9px;
+    height: 9px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 244, 214, 0.5);
+
+    transition: 0.3s ease;
+
+}
+
+
+.slide-dot.active {
+
+    width: 32px;
+
+    border-radius: 10px;
+
+    background: var(--mango);
+
+}
+
+
+/* =========================================
+   SCROLL INDICATOR
+========================================= */
+
+.scroll-indicator {
+
+    position: absolute;
+
+    left: 7%;
+    bottom: 105px;
+
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+}
+
+
+.scroll-indicator span {
+
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: var(--cream);
+
+}
+
+
+.scroll-line {
+
+    width: 45px;
+    height: 2px;
+
+    background: var(--mango);
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.hero-footer {
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+
+    padding: 25px 7%;
+
+    z-index: 5;
+
+    border-top: 1px solid rgba(255, 244, 214, 0.2);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+
+.hero-footer p,
+.hero-footer span {
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: rgba(255, 244, 214, 0.8);
+
+}
+
+
+.hero-footer span {
+
+    color: var(--mango);
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    .main-header {
+
+        padding: 22px 5%;
+
+    }
+
+    .logo img {
+
+        width: 82px;
+        height: 82px;
+
+    }
+
+    .hero-content {
+
+        padding: 0 6%;
+        top: 48%;
+
+    }
+
+
+    .hero-content h1 {
+
+        font-size: clamp(40px, 9vw, 62px);
+
+    }
+
+
+    .hero-content > p {
+
+        font-size: 14px;
+        max-width: 450px;
+
+    }
+
+
+    .hero-label {
+
+        font-size: 10px;
+        letter-spacing: 2px;
+
+    }
+
+
+    .slide-indicators {
+
+        right: auto;
+        left: 6%;
+
+        bottom: 115px;
+
+    }
+
+
+    .scroll-indicator {
+
+        display: none;
+
+    }
+
+
+    .hero-footer {
+
+        padding: 20px 5%;
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 8px;
+
+    }
+
+}
+
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 480px) {
+
+    .logo img {
+
+        width: 68px;
+        height: 68px;
+
+    }
+
+    .menu-toggle {
+
+        width: 48px;
+        height: 48px;
+
+    }
+
+
+    .hero-content h1 {
+
+        font-size: 42px;
+
+    }
+
+
+    .hero-buttons {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+
+    }
+
+
+    .btn-primary,
+    .btn-secondary {
+
+        width: 220px;
+
+    }
+
+
+    .navigation-panel {
+
+        padding: 25px 24px;
+
+    }
+
+
+    .menu-links a {
+
+        font-size: 20px;
+        padding: 15px 0;
+
+    }
+
+
+    .hero-footer p,
+    .hero-footer span {
+
+        font-size: 8px;
+
+    }
+
+}

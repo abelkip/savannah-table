@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Savannah Table</title>
+
+    <meta name="description" content="Explore the Savannah Table gallery featuring delicious food, beautiful dining moments and our restaurant atmosphere.">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/gallery.css">
+
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+
+    <header class="main-header gallery-page-header">
+
+        <a href="index.html" class="logo">
+
+            <span class="logo-icon">S</span>
+
+            <span class="logo-text">
+                SAVANNAH
+                <small>TABLE</small>
+            </span>
+
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <!-- SIDE NAVIGATION -->
+
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+
+    <nav class="navigation-panel" id="navigationPanel">
+
+        <div class="menu-header">
+
+            <div class="menu-brand">
+                SAVANNAH <span>TABLE</span>
+            </div>
+
+            <button class="menu-close" id="menuClose" aria-label="Close navigation">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="menu-links">
+
+            <a href="index.html">Home <span>01</span></a>
+            <a href="about.html">About Us <span>02</span></a>
+            <a href="menu.html">Our Menu <span>03</span></a>
+            <a href="services.html">Our Services <span>04</span></a>
+            <a href="gallery.html" class="active">Gallery <span>05</span></a>
+            <a href="reservations.html">Reservations <span>06</span></a>
+            <a href="contact.html">Contact Us <span>07</span></a>
+
+        </div>
+
+        <div class="menu-footer">
+
+            <p>A Taste Worth Gathering For.</p>
+
+            <span>Website by Code-Break Technologies</span>
+
+        </div>
+
+    </nav>
+
+
+    <!-- GALLERY HERO -->
+
+    <section class="gallery-hero">
+
+        <div class="gallery-hero-image"></div>
+
+        <div class="gallery-hero-overlay"></div>
+
+        <div class="gallery-hero-content">
+
+            <span class="gallery-hero-label">
+                A FEAST FOR THE EYES
+            </span>
+
+            <h1>
+                Moments Worth<br>
+                <span>Remembering.</span>
+            </h1>
+
+            <p>
+                Take a closer look at the flavours, atmosphere
+                and beautiful experiences that make Savannah Table special.
+            </p>
+
+            <a href="#restaurant-gallery" class="gallery-hero-button">
+                EXPLORE OUR GALLERY
+                <span>&darr;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALLERY INTRODUCTION -->
+
+    <section class="gallery-intro">
+
+        <span class="section-label">
+            A LITTLE LOOK INSIDE
+        </span>
+
+        <h2>
+            Beautiful Food.<br>
+            <span>Memorable Moments.</span>
+        </h2>
+
+        <p>
+            Every dish tells a story. Every table brings people together.
+            Explore the Savannah Table experience through our collection
+            of food, dining and restaurant moments.
+        </p>
+
+    </section>
+
+
+    <!-- GALLERY SECTION -->
+
+    <section class="gallery-section" id="restaurant-gallery">
+
+        <div class="gallery-heading">
+
+            <span class="section-label">
+                THE SAVANNAH COLLECTION
+            </span>
+
+            <h2>
+                Explore Our <span>Gallery.</span>
+            </h2>
+
+            <p>
+                A visual journey through great food and great experiences.
+            </p>
+
+        </div>
+
+
+        <!-- GALLERY FILTERS -->
+
+        <div class="gallery-filters">
+
+            <button class="gallery-filter active" data-filter="all">
+                ALL PHOTOS
+            </button>
+
+            <button class="gallery-filter" data-filter="food">
+                FOOD
+            </button>
+
+            <button class="gallery-filter" data-filter="restaurant">
+                RESTAURANT
+            </button>
+
+            <button class="gallery-filter" data-filter="dining">
+                DINING
+            </button>
+
+        </div>
+
+
+        <!-- GALLERY GRID -->
+
+        <div class="gallery-grid">
+
+
+            <!-- IMAGE 1 -->
+
+            <div class="gallery-item gallery-tall" data-category="food">
+
+                <img src="assets/images/grilled.jpg" alt="Freshly grilled Savannah Table food">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>FOOD EXPERIENCE</span>
+                        <h3>Fresh From The Grill</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View grilled food image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE 2 -->
+
+            <div class="gallery-item" data-category="food">
+
+                <img src="assets/images/burgers.jpg" alt="Delicious Savannah burgers">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>FOOD EXPERIENCE</span>
+                        <h3>Burger Moments</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View burger image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE 3 -->
+
+            <div class="gallery-item" data-category="restaurant">
+
+                <img src="assets/images/Restaurant.jpg" alt="Savannah Table restaurant atmosphere">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>OUR SPACE</span>
+                        <h3>Welcome To Savannah</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View restaurant image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE 4 -->
+
+            <div class="gallery-item" data-category="food">
+
+                <img src="assets/images/pizza.jpg" alt="Freshly prepared pizza">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>FOOD EXPERIENCE</span>
+                        <h3>Pizza Perfection</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View pizza image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE 5 -->
+
+            <div class="gallery-item gallery-wide" data-category="dining">
+
+                <img src="assets/images/dining table.jpg" alt="Beautifully arranged dining table">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>DINING EXPERIENCE</span>
+                        <h3>Gather Around The Table</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View dining table image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE 6 -->
+
+            <div class="gallery-item" data-category="food">
+
+                <img src="assets/images/steak.jpg" alt="Savannah signature steak">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>FOOD EXPERIENCE</span>
+                        <h3>Signature Steak</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View steak image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE 7 -->
+
+            <div class="gallery-item" data-category="food">
+
+                <img src="assets/images/beef.jpg" alt="Delicious beef meal">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>FOOD EXPERIENCE</span>
+                        <h3>Rich And Delicious</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View beef image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE 8 -->
+
+            <div class="gallery-item" data-category="food">
+
+                <img src="assets/images/pasta.jpg" alt="Freshly prepared pasta">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>FOOD EXPERIENCE</span>
+                        <h3>Pasta Perfection</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View pasta image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMAGE 9 -->
+
+            <div class="gallery-item" data-category="dining">
+
+                <img src="assets/images/dining.jpg" alt="Restaurant dining experience">
+
+                <div class="gallery-item-overlay">
+
+                    <div>
+                        <span>DINING EXPERIENCE</span>
+                        <h3>Moments Together</h3>
+                    </div>
+
+                    <button class="gallery-view" aria-label="View dining image">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="gallery-empty-message" id="galleryEmptyMessage">
+            No photos found in this category.
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED GALLERY EXPERIENCE -->
+
+    <section class="gallery-featured">
+
+        <div class="gallery-featured-image">
+
+            <img src="assets/images/Restaurant.jpg" alt="Savannah Table dining atmosphere">
+
+        </div>
+
+        <div class="gallery-featured-content">
+
+            <span class="section-label">
+                THE ART OF GATHERING
+            </span>
+
+            <h2>
+                Good Food Brings<br>
+                <span>People Together.</span>
+            </h2>
+
+            <p>
+                At Savannah Table, we believe the best moments
+                happen around the table. Discover a place where
+                delicious food, welcoming spaces and meaningful
+                connections come together.
+            </p>
+
+            <a href="reservations.html">
+                EXPERIENCE SAVANNAH
+                <span>&rarr;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- GALLERY CTA -->
+
+    <section class="gallery-cta">
+
+        <div class="gallery-cta-content">
+
+            <span>YOUR NEXT GREAT MOMENT STARTS HERE</span>
+
+            <h2>
+                Don't Just View It.<br>
+                <span>Experience It.</span>
+            </h2>
+
+            <p>
+                Come enjoy delicious food, wonderful company
+                and an atmosphere worth remembering.
+            </p>
+
+            <a href="reservations.html">
+                RESERVE YOUR TABLE
+                <span>&rarr;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIGHTBOX -->
+
+    <div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image">
+            &times;
+        </button>
+
+        <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+            &#10094;
+        </button>
+
+        <div class="lightbox-content">
+
+            <img src="" alt="Expanded gallery image" id="lightboxImage">
+
+            <p id="lightboxCaption"></p>
+
+        </div>
+
+        <button class="lightbox-next" id="lightboxNext" aria-label="Next image">
+            &#10095;
+        </button>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="gallery-footer-bottom">
+
+        <p>
+            &copy; <span id="currentYear"></span> SAVANNAH TABLE.
+            ALL RIGHTS RESERVED.
+        </p>
+
+        <span>WEBSITE BY CODE-BREAK TECHNOLOGIES</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+    <script src="js/gallery.js"></script>
+
+</body>
+
+</html>

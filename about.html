@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Savannah Table</title>
+
+    <meta name="description" content="Discover Savannah Table, our story, mission, vision and passion for unforgettable dining experiences.">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/about.css">
+
+    <style>
+        /* MISSION AND VISION */
+
+        .mission-vision-section {
+            padding: 100px 8%;
+            background: #FFF4D6;
+        }
+
+        .mission-vision-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 55px;
+        }
+
+        .mission-vision-heading .section-label {
+            color: #FF6B35;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .mission-vision-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            color: #45251B;
+            margin: 15px 0;
+        }
+
+        .mission-vision-heading h2 span {
+            color: #FF6B35;
+        }
+
+        .mission-vision-heading p {
+            color: #765B4D;
+            line-height: 1.8;
+        }
+
+        .mission-vision-grid {
+            max-width: 1150px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .mission-vision-card {
+            padding: 45px 40px;
+            border-radius: 22px;
+            background: #FFFFFF;
+            box-shadow: 0 15px 40px rgba(69, 37, 27, 0.08);
+            border-bottom: 6px solid #FFC928;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .mission-vision-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(69, 37, 27, 0.13);
+        }
+
+        .mission-vision-card.vision-card {
+            border-bottom-color: #FF6B35;
+        }
+
+        .mission-vision-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            background: #FFC928;
+            color: #45251B;
+            font-size: 30px;
+            margin-bottom: 25px;
+        }
+
+        .vision-card .mission-vision-icon {
+            background: #FF6B35;
+            color: #FFFFFF;
+        }
+
+        .mission-vision-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #45251B;
+            font-size: 2rem;
+            margin-bottom: 18px;
+        }
+
+        .mission-vision-card p {
+            color: #765B4D;
+            font-size: 1rem;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+
+            .mission-vision-section {
+                padding: 75px 6%;
+            }
+
+            .mission-vision-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .mission-vision-card {
+                padding: 35px 28px;
+            }
+
+            .mission-vision-card h3 {
+                font-size: 1.7rem;
+            }
+
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- PAGE HEADER -->
+
+    <header class="main-header about-header">
+
+        <a href="index.html" class="logo">
+
+            <span class="logo-icon">S</span>
+
+            <span class="logo-text">
+                SAVANNAH
+                <small>TABLE</small>
+            </span>
+
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <!-- SIDE NAVIGATION -->
+
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+
+    <nav class="navigation-panel" id="navigationPanel">
+
+        <div class="menu-header">
+
+            <div class="menu-brand">
+                SAVANNAH <span>TABLE</span>
+            </div>
+
+            <button class="menu-close" id="menuClose" aria-label="Close navigation">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="menu-links">
+
+            <a href="index.html">Home <span>01</span></a>
+            <a href="about.html" class="active">About Us <span>02</span></a>
+            <a href="menu.html">Our Menu <span>03</span></a>
+            <a href="services.html">Our Services <span>04</span></a>
+            <a href="gallery.html">Gallery <span>05</span></a>
+            <a href="reservations.html">Reservations <span>06</span></a>
+            <a href="contact.html">Contact Us <span>07</span></a>
+
+        </div>
+
+        <div class="menu-footer">
+
+            <p>A Taste Worth Gathering For.</p>
+
+            <span>Website by Code-Break Technologies</span>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ABOUT HERO -->
+
+    <section class="about-hero">
+
+        <div class="about-hero-image"></div>
+
+        <div class="about-hero-overlay"></div>
+
+        <div class="about-hero-content">
+
+            <span class="about-label">OUR STORY</span>
+
+            <h1>
+                More Than Food.<br>
+                <span>It's an Experience.</span>
+            </h1>
+
+            <p>
+                Bringing people together through exceptional flavours,
+                beautiful food and memorable dining experiences.
+            </p>
+
+            <div class="about-breadcrumb">
+
+                <a href="index.html">HOME</a>
+                <span>/</span>
+                <span>ABOUT US</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR STORY -->
+
+    <section class="story-section">
+
+        <div class="story-container">
+
+            <div class="story-image">
+
+                <img
+                    src="assets/images/dining table.jpg"
+                    alt="Beautifully arranged dining table"
+                >
+
+                <div class="story-image-badge">
+
+                    <span>GOOD FOOD</span>
+
+                    <strong>GOOD TIMES</strong>
+
+                </div>
+
+            </div>
+
+            <div class="story-content">
+
+                <span class="section-label">
+                    WELCOME TO SAVANNAH TABLE
+                </span>
+
+                <h2>
+                    A Place Where<br>
+                    <span>Flavours Come Alive.</span>
+                </h2>
+
+                <p>
+                    At Savannah Table, we believe that great food has
+                    the power to bring people together. Every meal is
+                    an opportunity to create memories, share laughter
+                    and enjoy something truly special.
+                </p>
+
+                <p>
+                    Our passion for food inspires us to celebrate rich
+                    flavours, carefully prepared dishes and the joy
+                    of sharing a wonderful dining experience.
+                </p>
+
+                <p>
+                    Whether you are joining us for a relaxed meal,
+                    a family gathering or a special celebration,
+                    we want every visit to feel memorable.
+                </p>
+
+                <a href="menu.html" class="story-button">
+                    DISCOVER OUR MENU
+                    <span>&rarr;</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR PHILOSOPHY -->
+
+    <section class="philosophy-section">
+
+        <div class="philosophy-heading">
+
+            <span class="section-label">
+                WHAT MAKES US DIFFERENT
+            </span>
+
+            <h2>
+                Our Passion Is<br>
+                <span>Served Every Day.</span>
+            </h2>
+
+            <p>
+                Everything we do is guided by our love for food,
+                hospitality and bringing people together.
+            </p>
+
+        </div>
+
+        <div class="philosophy-cards">
+
+            <div class="philosophy-card">
+
+                <div class="philosophy-icon">✦</div>
+
+                <h3>Quality Ingredients</h3>
+
+                <p>
+                    We value fresh ingredients and thoughtful
+                    preparation in every dish we serve.
+                </p>
+
+            </div>
+
+            <div class="philosophy-card featured-card">
+
+                <div class="philosophy-icon">♡</div>
+
+                <h3>Made With Passion</h3>
+
+                <p>
+                    We believe good food deserves attention,
+                    creativity and a genuine passion for cooking.
+                </p>
+
+            </div>
+
+            <div class="philosophy-card">
+
+                <div class="philosophy-icon">✧</div>
+
+                <h3>Memorable Moments</h3>
+
+                <p>
+                    We create an inviting atmosphere where friends,
+                    families and guests can connect and celebrate.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR MISSION AND VISION -->
+
+    <section class="mission-vision-section">
+
+        <div class="mission-vision-heading">
+
+            <span class="section-label">
+                OUR PURPOSE & DIRECTION
+            </span>
+
+            <h2>
+                What Drives <span>Us Forward.</span>
+            </h2>
+
+            <p>
+                Our commitment to exceptional food, genuine hospitality
+                and meaningful dining experiences shapes everything we do.
+            </p>
+
+        </div>
+
+        <div class="mission-vision-grid">
+
+            <!-- MISSION -->
+
+            <div class="mission-vision-card">
+
+                <div class="mission-vision-icon">
+                    ✦
+                </div>
+
+                <h3>Our Mission</h3>
+
+                <p>
+                    To deliver exceptional dining experiences through
+                    delicious food, quality ingredients and warm
+                    hospitality, creating a welcoming place where
+                    people connect, celebrate and make lasting memories.
+                </p>
+
+            </div>
+
+            <!-- VISION -->
+
+            <div class="mission-vision-card vision-card">
+
+                <div class="mission-vision-icon">
+                    ✧
+                </div>
+
+                <h3>Our Vision</h3>
+
+                <p>
+                    To become a trusted and distinguished dining
+                    destination, recognised for outstanding food,
+                    memorable hospitality and an atmosphere that
+                    brings people together and inspires a love
+                    for great dining.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- OUR DINING EXPERIENCE -->
+
+    <section class="experience-section">
+
+        <div class="experience-image">
+
+            <img
+                src="assets/images/Restaurant.jpg"
+                alt="Savannah Table restaurant dining atmosphere"
+                onerror="this.onerror=null; this.src='assets/images/restaurant.jpg';"
+            >
+
+        </div>
+
+        <div class="experience-content">
+
+            <span class="section-label">
+                THE SAVANNAH EXPERIENCE
+            </span>
+
+            <h2>
+                Every Visit.<br>
+                <span>A Special Occasion.</span>
+            </h2>
+
+            <p>
+                Great dining is about more than what is on your plate.
+                It is about the atmosphere, the company, the flavours
+                and the moments you carry with you long after the meal.
+            </p>
+
+            <p>
+                At Savannah Table, we celebrate the pleasure of
+                eating well and enjoying life together.
+            </p>
+
+            <a href="reservations.html" class="experience-button">
+                PLAN YOUR VISIT
+                <span>&rarr;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING MESSAGE -->
+
+    <section class="about-cta">
+
+        <div class="cta-content">
+
+            <span>GOOD FOOD. GREAT COMPANY.</span>
+
+            <h2>
+                Your Table Is<br>
+                <span>Waiting.</span>
+            </h2>
+
+            <p>
+                Come hungry. Leave happy. Make every moment count.
+            </p>
+
+            <a href="reservations.html">
+                RESERVE YOUR TABLE
+                <span>&rarr;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="about-footer">
+
+        <p>
+            &copy; <span id="currentYear"></span> SAVANNAH TABLE.
+            ALL RIGHTS RESERVED.
+        </p>
+
+        <span>WEBSITE BY CODE-BREAK TECHNOLOGIES</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

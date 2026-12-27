@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Savannah Table</title>
+
+    <meta name="description" content="Explore the Savannah Table menu featuring delicious meals, freshly prepared favourites and memorable dining experiences.">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/menu.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="main-header menu-page-header">
+
+        <a href="index.html" class="logo">
+
+            <span class="logo-icon">S</span>
+
+            <span class="logo-text">
+                SAVANNAH
+                <small>TABLE</small>
+            </span>
+
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </header>
+
+
+    <!-- SIDE NAVIGATION -->
+
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+
+    <nav class="navigation-panel" id="navigationPanel">
+
+        <div class="menu-header">
+
+            <div class="menu-brand">
+                SAVANNAH <span>TABLE</span>
+            </div>
+
+            <button class="menu-close" id="menuClose" aria-label="Close navigation">
+                &times;
+            </button>
+
+        </div>
+
+        <div class="menu-links">
+
+            <a href="index.html">Home <span>01</span></a>
+            <a href="about.html">About Us <span>02</span></a>
+            <a href="menu.html" class="active">Our Menu <span>03</span></a>
+            <a href="services.html">Our Services <span>04</span></a>
+            <a href="gallery.html">Gallery <span>05</span></a>
+            <a href="reservations.html">Reservations <span>06</span></a>
+            <a href="contact.html">Contact Us <span>07</span></a>
+
+        </div>
+
+        <div class="menu-footer">
+
+            <p>A Taste Worth Gathering For.</p>
+
+            <span>Website by Code-Break Technologies</span>
+
+        </div>
+
+    </nav>
+
+
+    <!-- MENU HERO -->
+
+    <section class="menu-hero">
+
+        <div class="menu-hero-image"></div>
+
+        <div class="menu-hero-overlay"></div>
+
+        <div class="menu-hero-content">
+
+            <span class="menu-hero-label">
+                FRESH FLAVOURS. UNFORGETTABLE MOMENTS.
+            </span>
+
+            <h1>
+                Discover Our<br>
+                <span>Delicious Menu.</span>
+            </h1>
+
+            <p>
+                Explore a world of exciting flavours, delicious favourites
+                and carefully prepared meals made to bring people together.
+            </p>
+
+            <a href="#food-menu" class="menu-hero-button">
+                EXPLORE THE MENU
+                <span>&darr;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MENU INTRODUCTION -->
+
+    <section class="menu-intro">
+
+        <span class="section-label">
+            SOMETHING DELICIOUS AWAITS
+        </span>
+
+        <h2>
+            Good Food.<br>
+            <span>Great Choices.</span>
+        </h2>
+
+        <p>
+            From satisfying starters to delicious main courses,
+            every selection brings something special to your table.
+            Find your favourite and enjoy the Savannah experience.
+        </p>
+
+    </section>
+
+
+    <!-- MENU CATEGORY FILTERS -->
+
+    <section class="food-menu-section" id="food-menu">
+
+        <div class="food-menu-heading">
+
+            <span class="section-label">
+                EXPLORE OUR SELECTION
+            </span>
+
+            <h2>
+                Our <span>Food Menu</span>
+            </h2>
+
+            <p>
+                Something delicious for every appetite.
+            </p>
+
+        </div>
+
+
+        <div class="menu-filter-container">
+
+            <button class="menu-filter active" data-filter="all">
+                All
+            </button>
+
+            <button class="menu-filter" data-filter="starters">
+                Starters
+            </button>
+
+            <button class="menu-filter" data-filter="mains">
+                Main Courses
+            </button>
+
+            <button class="menu-filter" data-filter="burgers">
+                Burgers
+            </button>
+
+            <button class="menu-filter" data-filter="pizza">
+                Pizza
+            </button>
+
+            <button class="menu-filter" data-filter="pasta">
+                Pasta
+            </button>
+
+            <button class="menu-filter" data-filter="desserts">
+                Desserts
+            </button>
+
+        </div>
+
+
+        <!-- FOOD CARDS -->
+
+        <div class="food-menu-grid">
+
+
+            <!-- STARTER 1 -->
+
+            <article class="food-card" data-category="starters">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/grilled.jpg" alt="Grilled food starter">
+
+                    <span class="food-category-tag">STARTER</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Grilled Bites</h3>
+                        <span class="food-price">$6.50</span>
+                    </div>
+
+                    <p>
+                        Delicious grilled bites prepared with
+                        carefully selected seasonings.
+                    </p>
+
+                    <span class="food-card-note">A GREAT WAY TO START</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- STARTER 2 -->
+
+            <article class="food-card" data-category="starters">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/beef.jpg" alt="Beef starter">
+
+                    <span class="food-category-tag">STARTER</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Beef Bites</h3>
+                        <span class="food-price">$7.50</span>
+                    </div>
+
+                    <p>
+                        Tender, flavourful beef bites served
+                        with a delicious accompaniment.
+                    </p>
+
+                    <span class="food-card-note">FULL OF FLAVOUR</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- MAIN COURSE 1 -->
+
+            <article class="food-card" data-category="mains">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/steak.jpg" alt="Grilled steak">
+
+                    <span class="food-category-tag">MAIN COURSE</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Signature Steak</h3>
+                        <span class="food-price">$18.50</span>
+                    </div>
+
+                    <p>
+                        A satisfying steak selection prepared
+                        with rich flavours and delicious sides.
+                    </p>
+
+                    <span class="food-card-note">CHEF'S FAVOURITE</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- MAIN COURSE 2 -->
+
+            <article class="food-card" data-category="mains">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/beef.jpg" alt="Beef main course">
+
+                    <span class="food-category-tag">MAIN COURSE</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Classic Beef Delight</h3>
+                        <span class="food-price">$12.50</span>
+                    </div>
+
+                    <p>
+                        A delicious beef dish prepared for
+                        a truly satisfying dining experience.
+                    </p>
+
+                    <span class="food-card-note">A HEARTY FAVOURITE</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- BURGER 1 -->
+
+            <article class="food-card" data-category="burgers">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/burgers.jpg" alt="Savannah burger">
+
+                    <span class="food-category-tag">BURGER</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Classic Beef Burger</h3>
+                        <span class="food-price">$9.50</span>
+                    </div>
+
+                    <p>
+                        A juicy burger served with fresh
+                        accompaniments and delicious flavours.
+                    </p>
+
+                    <span class="food-card-note">BURGER LOVER'S CHOICE</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- BURGER 2 -->
+
+            <article class="food-card" data-category="burgers">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/burgers.jpg" alt="Grilled burger">
+
+                    <span class="food-category-tag">BURGER</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Grilled Special Burger</h3>
+                        <span class="food-price">$11.50</span>
+                    </div>
+
+                    <p>
+                        A flavour-packed burger made for
+                        those who enjoy a satisfying bite.
+                    </p>
+
+                    <span class="food-card-note">A SAVANNAH SPECIAL</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PIZZA 1 -->
+
+            <article class="food-card" data-category="pizza">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/pizza.jpg" alt="Freshly prepared pizza">
+
+                    <span class="food-category-tag">PIZZA</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Classic Pizza</h3>
+                        <span class="food-price">$12.00</span>
+                    </div>
+
+                    <p>
+                        A delicious pizza topped with
+                        carefully selected ingredients.
+                    </p>
+
+                    <span class="food-card-note">PERFECT FOR SHARING</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- PASTA 1 -->
+
+            <article class="food-card" data-category="pasta">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/pasta.jpg" alt="Delicious pasta">
+
+                    <span class="food-category-tag">PASTA</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Signature Pasta</h3>
+                        <span class="food-price">$11.00</span>
+                    </div>
+
+                    <p>
+                        A delicious pasta selection prepared
+                        with a rich and satisfying flavour.
+                    </p>
+
+                    <span class="food-card-note">PASTA PERFECTION</span>
+
+                </div>
+
+            </article>
+
+
+            <!-- DESSERT -->
+
+            <article class="food-card" data-category="desserts">
+
+                <div class="food-card-image">
+
+                    <img src="assets/images/dining table.jpg" alt="Restaurant dining experience">
+
+                    <span class="food-category-tag">DESSERT</span>
+
+                </div>
+
+                <div class="food-card-content">
+
+                    <div class="food-card-title">
+                        <h3>Sweet Ending</h3>
+                        <span class="food-price">$5.50</span>
+                    </div>
+
+                    <p>
+                        Complete your dining experience
+                        with something sweet and delightful.
+                    </p>
+
+                    <span class="food-card-note">SAVE ROOM FOR DESSERT</span>
+
+                </div>
+
+            </article>
+
+
+        </div>
+
+        <div class="menu-empty-message" id="menuEmptyMessage">
+            No items found in this category.
+        </div>
+
+    </section>
+
+
+    <!-- CHEF'S RECOMMENDATION -->
+
+    <section class="chef-special">
+
+        <div class="chef-special-image">
+
+            <img src="assets/images/steak.jpg" alt="Chef's steak recommendation">
+
+        </div>
+
+        <div class="chef-special-content">
+
+            <span class="chef-special-label">
+                A SPECIAL RECOMMENDATION
+            </span>
+
+            <h2>
+                Made To Be<br>
+                <span>Remembered.</span>
+            </h2>
+
+            <p>
+                Discover a delicious selection of carefully prepared
+                favourites, full of flavour and perfect for sharing
+                memorable moments around the table.
+            </p>
+
+            <a href="reservations.html">
+                BOOK YOUR TABLE
+                <span>&rarr;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MENU CTA -->
+
+    <section class="menu-cta">
+
+        <div class="menu-cta-content">
+
+            <span>YOUR NEXT FAVOURITE MEAL AWAITS</span>
+
+            <h2>
+                Come Hungry.<br>
+                <span>Leave Happy.</span>
+            </h2>
+
+            <p>
+                Gather your favourite people and enjoy
+                a dining experience worth remembering.
+            </p>
+
+            <a href="reservations.html">
+                RESERVE YOUR TABLE
+                <span>&rarr;</span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="menu-footer-bottom">
+
+        <p>
+            &copy; <span id="currentYear"></span> SAVANNAH TABLE.
+            ALL RIGHTS RESERVED.
+        </p>
+
+        <span>WEBSITE BY CODE-BREAK TECHNOLOGIES</span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+    <script src="js/menu.js"></script>
+
+</body>
+
+</html>

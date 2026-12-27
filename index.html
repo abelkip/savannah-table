@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SAVANNAH TABLE | A Taste Worth Gathering For</title>
+
+    <meta name="description" content="Welcome to Savannah Table. Experience delicious African cuisine, grilled delicacies and exceptional dining.">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- MAIN CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- HEADER AND LOGO STYLING -->
+
+    <style>
+
+        .main-header {
+            min-height: 170px;
+            padding: 10px 7%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+            z-index: 10;
+        }
+
+        .logo {
+            position: absolute;
+            left: 50%;
+            top: 5px;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            z-index: 11;
+        }
+
+        .logo img {
+            width: 150px;
+            height: 150px;
+            max-width: none;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+        }
+
+        .menu-toggle {
+            position: relative;
+            z-index: 12;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 768px) {
+
+            .main-header {
+                min-height: 145px;
+                padding: 10px 5%;
+            }
+
+            .logo {
+                top: 5px;
+            }
+
+            .logo img {
+                width: 125px;
+                height: 125px;
+            }
+
+            .menu-toggle {
+                margin-top: 25px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .main-header {
+                min-height: 120px;
+                padding: 8px 5%;
+            }
+
+            .logo img {
+                width: 105px;
+                height: 105px;
+            }
+
+            .menu-toggle {
+                width: 45px;
+                height: 45px;
+                margin-top: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero-section">
+
+        <!-- BACKGROUND SLIDESHOW -->
+
+        <div class="hero-slides">
+
+            <div class="hero-slide active"
+                style="background-image: url('assets/images/grilled.jpg');">
+            </div>
+
+            <div class="hero-slide"
+                style="background-image: url('assets/images/steak.jpg');">
+            </div>
+
+            <div class="hero-slide"
+                style="background-image: url('assets/images/burgers.jpg');">
+            </div>
+
+            <div class="hero-slide"
+                style="background-image: url('assets/images/pizza.jpg');">
+            </div>
+
+            <div class="hero-slide"
+                style="background-image: url('assets/images/beef.jpg');">
+            </div>
+
+        </div>
+
+        <!-- HERO OVERLAY -->
+
+        <div class="hero-overlay"></div>
+
+        <!-- HEADER -->
+
+        <header class="main-header">
+
+            <!-- CENTRED RESTAURANT LOGO -->
+
+            <a href="index.html" class="logo">
+
+                <img src="assets/images/logo.png" alt="Savannah Table Restaurant Logo">
+
+            </a>
+
+            <!-- HAMBURGER BUTTON -->
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </header>
+
+        <!-- SIDE NAVIGATION -->
+
+        <div class="menu-backdrop" id="menuBackdrop"></div>
+
+        <nav class="navigation-panel" id="navigationPanel">
+
+            <div class="menu-header">
+
+                <div class="menu-brand">
+                    SAVANNAH <span>TABLE</span>
+                </div>
+
+                <button class="menu-close" id="menuClose" aria-label="Close navigation">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="menu-links">
+
+                <a href="index.html" class="active">Home <span>01</span></a>
+
+                <a href="about.html">About Us <span>02</span></a>
+
+                <a href="menu.html">Our Menu <span>03</span></a>
+
+                <a href="services.html">Our Services <span>04</span></a>
+
+                <a href="gallery.html">Gallery <span>05</span></a>
+
+                <a href="reservations.html">Reservations <span>06</span></a>
+
+                <a href="contact.html">Contact Us <span>07</span></a>
+
+            </div>
+
+            <div class="menu-footer">
+
+                <p>A Taste Worth Gathering For.</p>
+
+                <span>Website by Code-Break Technologies</span>
+
+            </div>
+
+        </nav>
+
+        <!-- HERO CONTENT -->
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+
+                <span></span>
+
+                WELCOME TO SAVANNAH TABLE
+
+                <span></span>
+
+            </div>
+
+            <h1>
+                Where Great Food<br>
+                Meets <span>Great Moments.</span>
+            </h1>
+
+            <p>
+                Discover unforgettable flavours, freshly prepared dishes
+                and an atmosphere made for sharing beautiful moments.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="menu.html" class="btn-primary">
+                    EXPLORE OUR MENU
+                </a>
+
+                <a href="reservations.html" class="btn-secondary">
+                    RESERVE A TABLE
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SLIDE INDICATORS -->
+
+        <div class="slide-indicators" id="slideIndicators">
+
+            <button class="slide-dot active" data-slide="0" aria-label="Show slide 1"></button>
+
+            <button class="slide-dot" data-slide="1" aria-label="Show slide 2"></button>
+
+            <button class="slide-dot" data-slide="2" aria-label="Show slide 3"></button>
+
+            <button class="slide-dot" data-slide="3" aria-label="Show slide 4"></button>
+
+            <button class="slide-dot" data-slide="4" aria-label="Show slide 5"></button>
+
+        </div>
+
+        <!-- SCROLL INDICATOR -->
+
+        <div class="scroll-indicator">
+
+            <span>SCROLL TO DISCOVER</span>
+
+            <div class="scroll-line"></div>
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="hero-footer">
+
+            <p>
+                &copy; <span id="currentYear"></span> SAVANNAH TABLE.
+                ALL RIGHTS RESERVED.
+            </p>
+
+            <span>WEBSITE BY CODE-BREAK TECHNOLOGIES</span>
+
+        </footer>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
