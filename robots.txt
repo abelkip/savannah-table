@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://savannah-table-kenya.netlify.app/sitemap.xml

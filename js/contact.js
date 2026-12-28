@@ -1,7 +1,8 @@
 /* =========================================
    SAVANNAH TABLE
    FUNCTIONAL CONTACT FORM
-   Sends enquiries to info@savannahtable.ke
+   TEMPORARY EMAIL:
+   codebreaktechnologies40@gmail.com
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -31,8 +32,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const subject = document.getElementById("contactSubject").value;
         const message = document.getElementById("contactMessage").value.trim();
 
-        // VALIDATION
-
         if (!name || !email || !subject || !message) {
             alert("Please complete all required fields.");
             return;
@@ -60,8 +59,6 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // PREPARE EMAIL
-
         const formData = {
             name: name,
             email: email,
@@ -73,10 +70,8 @@ document.addEventListener("DOMContentLoaded", function () {
             _template: "table"
         };
 
-        // SHOW SENDING STATE
-
         contactSuccess.classList.remove("show");
-        
+
         if (submitButton) {
             submitButton.disabled = true;
             submitButton.textContent = "Sending Message...";
@@ -85,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             const response = await fetch(
-                "https://formsubmit.co/ajax/info@savannahtable.ke",
+                "https://formsubmit.co/ajax/codebreaktechnologies40@gmail.com",
                 {
                     method: "POST",
                     headers: {
@@ -98,11 +93,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             const result = await response.json();
 
-            if (!response.ok || result.success !== "true" && result.success !== true) {
+            if (
+                !response.ok ||
+                (result.success !== "true" && result.success !== true)
+            ) {
                 throw new Error("Message submission failed.");
             }
-
-            // SUCCESS
 
             contactSuccess.textContent =
                 "Thank you, " + name +
@@ -125,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Contact form error:", error);
 
             contactSuccess.textContent =
-                "Sorry, your message could not be sent. Please contact us directly at info@savannahtable.ke or WhatsApp +254708711295.";
+                "Sorry, your message could not be sent. Please contact us directly at codebreaktechnologies40@gmail.com or WhatsApp +254708711295.";
 
             contactSuccess.classList.add("show");
 

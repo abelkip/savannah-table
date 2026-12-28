@@ -7,11 +7,11 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>Savannah Table Kenya | Restaurant, Fine Dining & African Cuisine</title>
+    <title>Savannah Table Kenya | Restaurants, Hotels & Events in Eldoret and Nairobi</title>
 
-    <meta name="description" content="Discover Savannah Table Kenya, a destination for exceptional dining, delicious African cuisine, grilled delicacies and memorable hospitality. Explore our menu and reserve your table.">
+    <meta name="description" content="Discover Savannah Table Kenya, offering exceptional restaurant dining, hotel hospitality and events in Eldoret and Nairobi. Visit our main branch opposite Rupa's Mall in Eldoret or our Nairobi branch at Mountain View Mall. Coming soon to Kericho.">
 
-    <meta name="keywords" content="Savannah Table Kenya, restaurants in Kenya, best restaurants in Kenya, African restaurant, Kenyan cuisine, fine dining Kenya, grilled food, dining experience, restaurant reservations, events and dining">
+    <meta name="keywords" content="Savannah Table Kenya, Savannah Table Eldoret, Savannah Table Nairobi, restaurants in Eldoret, hotels in Eldoret, restaurants in Nairobi, hotels in Nairobi, restaurant opposite Rupa's Mall, restaurant Mountain View Mall, African cuisine Kenya, Kenyan restaurants, hotel accommodation Kenya, events venue Eldoret, events venue Nairobi, Kericho restaurants">
 
     <meta name="author" content="Savannah Table Kenya">
 
@@ -31,9 +31,9 @@
 
     <meta property="og:type" content="website">
 
-    <meta property="og:title" content="Savannah Table Kenya | Exceptional Dining & Hospitality">
+    <meta property="og:title" content="Savannah Table Kenya | Restaurants, Hotels & Events">
 
-    <meta property="og:description" content="Experience delicious African cuisine, grilled delicacies and unforgettable dining moments at Savannah Table Kenya.">
+    <meta property="og:description" content="Experience exceptional dining, hotel hospitality and memorable events at Savannah Table Kenya. Find us in Eldoret and Nairobi, with Kericho coming soon.">
 
     <meta property="og:url" content="https://savannah-table-kenya.netlify.app/">
 
@@ -43,15 +43,15 @@
 
     <meta property="og:image" content="https://savannah-table-kenya.netlify.app/assets/images/grilled.jpg">
 
-    <meta property="og:image:alt" content="Delicious grilled cuisine at Savannah Table Kenya">
+    <meta property="og:image:alt" content="Delicious cuisine at Savannah Table Kenya">
 
     <!-- TWITTER / X -->
 
     <meta name="twitter:card" content="summary_large_image">
 
-    <meta name="twitter:title" content="Savannah Table Kenya | Restaurant & Fine Dining">
+    <meta name="twitter:title" content="Savannah Table Kenya | Restaurants, Hotels & Events">
 
-    <meta name="twitter:description" content="Discover exceptional African cuisine and memorable dining experiences at Savannah Table Kenya.">
+    <meta name="twitter:description" content="Discover Savannah Table in Eldoret and Nairobi for dining, hospitality and events. Coming soon to Kericho.">
 
     <meta name="twitter:image" content="https://savannah-table-kenya.netlify.app/assets/images/grilled.jpg">
 
@@ -67,35 +67,87 @@
 
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- RESTAURANT STRUCTURED DATA -->
+    <!-- SAVANNAH TABLE BUSINESS STRUCTURED DATA -->
 
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Restaurant",
-        "@id": "https://savannah-table-kenya.netlify.app/#restaurant",
-        "name": "Savannah Table",
-        "url": "https://savannah-table-kenya.netlify.app/",
-        "logo": "https://savannah-table-kenya.netlify.app/assets/images/logo.png",
-        "image": [
-            "https://savannah-table-kenya.netlify.app/assets/images/grilled.jpg",
-            "https://savannah-table-kenya.netlify.app/assets/images/steak.jpg"
-        ],
-        "description": "Savannah Table Kenya offers African cuisine, grilled delicacies and memorable dining experiences.",
-        "telephone": "+254103684674",
-        "email": "info@savannahtable.ke",
-        "servesCuisine": [
-            "African",
-            "Kenyan"
-        ],
-        "acceptsReservations": true,
-        "hasMenu": "https://savannah-table-kenya.netlify.app/menu.html",
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+254708711295",
-            "contactType": "reservations",
-            "contactOption": "https://wa.me/254708711295"
-        }
+        "@graph": [
+
+            {
+                "@type": "Organization",
+                "@id": "https://savannah-table-kenya.netlify.app/#organization",
+                "name": "Savannah Table Kenya",
+                "url": "https://savannah-table-kenya.netlify.app/",
+                "logo": "https://savannah-table-kenya.netlify.app/assets/images/logo.png",
+                "email": "info@savannahtable.ke",
+                "telephone": "+254103684674",
+                "description": "Savannah Table Kenya provides restaurant dining, hotel hospitality and events services, with operating branches in Eldoret and Nairobi and an upcoming branch in Kericho."
+            },
+
+            {
+                "@type": "Restaurant",
+                "@id": "https://savannah-table-kenya.netlify.app/#eldoret-restaurant",
+                "name": "Savannah Table - Eldoret",
+                "url": "https://savannah-table-kenya.netlify.app/",
+                "parentOrganization": {
+                    "@id": "https://savannah-table-kenya.netlify.app/#organization"
+                },
+                "image": [
+                    "https://savannah-table-kenya.netlify.app/assets/images/grilled.jpg",
+                    "https://savannah-table-kenya.netlify.app/assets/images/steak.jpg"
+                ],
+                "description": "The main Savannah Table branch in Eldoret, offering African cuisine, grilled delicacies and memorable dining experiences. Located opposite Rupa's Mall.",
+                "telephone": "+254103684674",
+                "email": "info@savannahtable.ke",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Opposite Rupa's Mall",
+                    "addressLocality": "Eldoret",
+                    "addressRegion": "Uasin Gishu County",
+                    "addressCountry": "KE"
+                },
+                "servesCuisine": [
+                    "African",
+                    "Kenyan"
+                ],
+                "acceptsReservations": true,
+                "hasMenu": "https://savannah-table-kenya.netlify.app/menu.html",
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+254708711295",
+                    "contactType": "reservations",
+                    "url": "https://wa.me/254708711295"
+                }
+            },
+
+            {
+                "@type": "Restaurant",
+                "@id": "https://savannah-table-kenya.netlify.app/#nairobi-restaurant",
+                "name": "Savannah Table - Nairobi",
+                "url": "https://savannah-table-kenya.netlify.app/",
+                "parentOrganization": {
+                    "@id": "https://savannah-table-kenya.netlify.app/#organization"
+                },
+                "description": "Savannah Table's Nairobi branch, located at Mountain View Mall, offering dining and hospitality services.",
+                "telephone": "+254103684674",
+                "email": "info@savannahtable.ke",
+                "address": {
+                    "@type": "PostalAddress",
+                    "streetAddress": "Mountain View Mall",
+                    "addressLocality": "Nairobi",
+                    "addressRegion": "Nairobi County",
+                    "addressCountry": "KE"
+                },
+                "servesCuisine": [
+                    "African",
+                    "Kenyan"
+                ],
+                "acceptsReservations": true,
+                "hasMenu": "https://savannah-table-kenya.netlify.app/menu.html"
+            }
+
+        ]
     }
     </script>
 
@@ -144,8 +196,6 @@
         <!-- HEADER -->
 
         <header class="main-header">
-
-            <!-- SAVANNAH TABLE LOGO -->
 
             <a href="index.html"
                class="logo"

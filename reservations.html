@@ -9,11 +9,31 @@
     <meta name="theme-color" content="#45251B">
     <meta name="robots" content="index, follow">
 
-    <title>Table Reservations | Savannah Table Kenya</title>
+    <title>Restaurant Reservations in Eldoret & Nairobi | Savannah Table</title>
 
-    <meta name="description" content="Reserve your table at Savannah Table Kenya. Plan a romantic dinner, family gathering, birthday celebration or special dining experience.">
+    <meta name="description" content="Book a table at Savannah Table Kenya. Make reservations for romantic dinners, family gatherings, birthdays and special occasions at our Eldoret and Nairobi branches.">
+
+    <meta name="keywords" content="restaurant reservations Eldoret, restaurant reservations Nairobi, book a table Eldoret, book a table Nairobi, Savannah Table reservations, dining in Eldoret, dining in Nairobi, family dining Kenya, romantic dinner Kenya">
 
     <link rel="canonical" href="https://savannah-table-kenya.netlify.app/reservations.html">
+
+    <!-- OPEN GRAPH -->
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Restaurant Reservations | Savannah Table Kenya">
+    <meta property="og:description" content="Reserve your table at Savannah Table in Eldoret or Nairobi. Plan a memorable dining experience with family and friends.">
+    <meta property="og:url" content="https://savannah-table-kenya.netlify.app/reservations.html">
+    <meta property="og:site_name" content="Savannah Table Kenya">
+    <meta property="og:image" content="https://savannah-table-kenya.netlify.app/assets/images/logo.png">
+
+    <!-- TWITTER -->
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Book a Table | Savannah Table Kenya">
+    <meta name="twitter:description" content="Make your restaurant reservation at Savannah Table in Eldoret or Nairobi.">
+    <meta name="twitter:image" content="https://savannah-table-kenya.netlify.app/assets/images/logo.png">
+
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
 
     <!-- GOOGLE FONTS -->
 
@@ -29,6 +49,67 @@
     <!-- RESERVATIONS CSS -->
 
     <link rel="stylesheet" href="css/reservations.css">
+
+    <!-- STRUCTURED DATA -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://savannah-table-kenya.netlify.app/#organization",
+                "name": "Savannah Table Kenya",
+                "url": "https://savannah-table-kenya.netlify.app/",
+                "logo": "https://savannah-table-kenya.netlify.app/assets/images/logo.png",
+                "email": "info@savannahtable.ke",
+                "telephone": "+254103684674",
+                "sameAs": [
+                    "https://wa.me/254708711295"
+                ]
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://savannah-table-kenya.netlify.app/reservations.html#webpage",
+                "url": "https://savannah-table-kenya.netlify.app/reservations.html",
+                "name": "Restaurant Reservations | Savannah Table Kenya",
+                "description": "Make a table reservation at Savannah Table in Eldoret or Nairobi.",
+                "isPartOf": {
+                    "@id": "https://savannah-table-kenya.netlify.app/#website"
+                },
+                "about": {
+                    "@id": "https://savannah-table-kenya.netlify.app/#organization"
+                },
+                "mainEntity": {
+                    "@type": "Service",
+                    "name": "Restaurant Table Reservations",
+                    "serviceType": "Restaurant table reservation requests",
+                    "provider": {
+                        "@id": "https://savannah-table-kenya.netlify.app/#organization"
+                    },
+                    "areaServed": [
+                        {
+                            "@type": "City",
+                            "name": "Eldoret",
+                            "containedInPlace": {
+                                "@type": "Country",
+                                "name": "Kenya"
+                            }
+                        },
+                        {
+                            "@type": "City",
+                            "name": "Nairobi",
+                            "containedInPlace": {
+                                "@type": "Country",
+                                "name": "Kenya"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+    </script>
 
 </head>
 
