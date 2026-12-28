@@ -2,13 +2,17 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>Contact Us | Savannah Table</title>
+    <meta name="theme-color" content="#45251B">
+    <meta name="robots" content="index, follow">
 
-    <meta name="description" content="Contact Savannah Table for reservations, dining enquiries, private events and more. We would love to hear from you.">
+    <title>Contact Us | Savannah Table Kenya</title>
+
+    <meta name="description" content="Contact Savannah Table Kenya for table reservations, dining enquiries, private events and more. Call, email or WhatsApp our team.">
+
+    <link rel="canonical" href="https://savannah-table-kenya.netlify.app/contact.html">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,409 +21,465 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/contact.css">
-
 </head>
 
 <body>
 
-    <!-- HEADER -->
-
     <header class="main-header">
 
-        <a href="index.html" class="logo">
-
+        <a href="index.html" class="logo" aria-label="Savannah Table homepage">
             <span class="logo-icon">S</span>
-
             <span class="logo-text">
                 SAVANNAH
                 <small>TABLE</small>
             </span>
-
         </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false">
-
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navigationPanel"
+        >
             <span></span>
             <span></span>
             <span></span>
-
         </button>
 
     </header>
 
-
-    <!-- ORIGINAL NAVIGATION PANEL -->
-
     <div class="menu-backdrop" id="menuBackdrop"></div>
 
-    <nav class="navigation-panel" id="navigationPanel">
+    <nav
+        class="navigation-panel"
+        id="navigationPanel"
+        aria-label="Main navigation"
+        aria-hidden="true"
+    >
 
         <div class="menu-header">
-
             <div class="menu-brand">
                 SAVANNAH <span>TABLE</span>
             </div>
 
-            <button class="menu-close" id="menuClose" aria-label="Close navigation">
+            <button
+                class="menu-close"
+                id="menuClose"
+                type="button"
+                aria-label="Close navigation"
+            >
                 &times;
             </button>
-
         </div>
 
         <div class="menu-links">
-
             <a href="index.html">Home <span>01</span></a>
-
             <a href="about.html">About Us <span>02</span></a>
-
             <a href="menu.html">Our Menu <span>03</span></a>
-
             <a href="services.html">Services <span>04</span></a>
-
             <a href="gallery.html">Gallery <span>05</span></a>
-
             <a href="reservations.html">Reservations <span>06</span></a>
 
-            <a href="contact.html" class="active">Contact <span>07</span></a>
-
+            <a href="contact.html" class="active" aria-current="page">
+                Contact <span>07</span>
+            </a>
         </div>
 
         <div class="menu-footer">
-
             <p>A Taste Worth Gathering For.</p>
-
             <span>GOOD FOOD. GREAT MOMENTS.</span>
-
         </div>
 
     </nav>
 
+    <main>
 
-    <!-- CONTACT HERO -->
+        <!-- CONTACT HERO -->
 
-    <section class="contact-hero">
+        <section class="contact-hero">
 
-        <div class="contact-hero-image"></div>
+            <div class="contact-hero-image" aria-hidden="true"></div>
+            <div class="contact-hero-overlay" aria-hidden="true"></div>
 
-        <div class="contact-hero-overlay"></div>
+            <div class="contact-hero-content">
 
-        <div class="contact-hero-content">
-
-            <span class="contact-label">
-                WE WOULD LOVE TO HEAR FROM YOU
-            </span>
-
-            <h1>
-                Let's Start
-                <span>A Conversation.</span>
-            </h1>
-
-            <p>
-                Have a question, planning a special occasion
-                or need assistance? Get in touch with our team.
-                We are always happy to help.
-            </p>
-
-            <a href="#contact-details" class="contact-hero-btn">
-                Get In Touch
-            </a>
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTACT INTRO -->
-
-    <section class="contact-intro">
-
-        <div class="contact-intro-content">
-
-            <span class="section-tag">
-                CONNECT WITH SAVANNAH TABLE
-            </span>
-
-            <h2>
-                Good Food Begins
-                <span>With Great Connections.</span>
-            </h2>
-
-            <p>
-                Whether you want to make an enquiry, organise
-                an event or simply learn more about us,
-                our team is ready to assist you.
-            </p>
-
-        </div>
-
-    </section>
-
-
-    <!-- CONTACT DETAILS -->
-
-    <section class="contact-details" id="contact-details">
-
-        <div class="contact-container">
-
-            <!-- CONTACT INFORMATION -->
-
-            <div class="contact-information">
-
-                <span class="section-tag">
-                    REACH OUT TO US
+                <span class="contact-label">
+                    WE WOULD LOVE TO HEAR FROM YOU
                 </span>
 
-                <h2>
-                    We'd Love
-                    <span>To Hear From You.</span>
-                </h2>
+                <h1>
+                    Let's Start
+                    <span>A Conversation.</span>
+                </h1>
 
                 <p>
-                    Choose your preferred way to contact us.
-                    Our team will be happy to assist with
-                    your enquiries.
+                    Have a question, planning a special occasion
+                    or need assistance? Get in touch with our team.
+                    We are always happy to help.
                 </p>
 
-
-                <div class="contact-info-card">
-
-                    <div class="contact-info-icon">☎</div>
-
-                    <div>
-                        <h3>Call Us</h3>
-
-                        <a href="tel:0700100567">0700100567</a>
-
-                        <a href="tel:0200675432">0200675432</a>
-                    </div>
-
-                </div>
-
-
-                <div class="contact-info-card">
-
-                    <div class="contact-info-icon">✉</div>
-
-                    <div>
-                        <h3>Email Us</h3>
-
-                        <a href="mailto:infor@savannnahtable.com">
-                            infor@savannnahtable.com
-                        </a>
-                    </div>
-
-                </div>
-
-
-                <div class="contact-info-card">
-
-                    <div class="contact-info-icon">◎</div>
-
-                    <div>
-                        <h3>Visit Our Website</h3>
-
-                        <a href="https://www.savannahtable.com" target="_blank" rel="noopener noreferrer">
-                            www.savannahtable.com
-                        </a>
-                    </div>
-
-                </div>
-
-
-                <div class="contact-hours">
-
-                    <h3>Opening Hours</h3>
-
-                    <div>
-                        <span>Monday – Sunday</span>
-                        <strong>Contact Us for Details</strong>
-                    </div>
-
-                    <p>
-                        For reservations and special arrangements,
-                        kindly get in touch with our team.
-                    </p>
-
-                </div>
+                <a href="#contact-details" class="contact-hero-btn">
+                    Get In Touch
+                </a>
 
             </div>
 
+        </section>
 
-            <!-- CONTACT FORM -->
+        <!-- CONTACT INTRO -->
 
-            <div class="contact-form-wrapper">
+        <section class="contact-intro">
 
-                <div class="contact-form-heading">
+            <div class="contact-intro-content">
 
-                    <span>SEND US A MESSAGE</span>
+                <span class="section-tag">
+                    CONNECT WITH SAVANNAH TABLE
+                </span>
 
-                    <h2>Get In Touch</h2>
+                <h2>
+                    Good Food Begins
+                    <span>With Great Connections.</span>
+                </h2>
+
+                <p>
+                    Whether you want to make an enquiry, organise
+                    an event or simply learn more about us,
+                    our team is ready to assist you.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT DETAILS -->
+
+        <section class="contact-details" id="contact-details">
+
+            <div class="contact-container">
+
+                <div class="contact-information">
+
+                    <span class="section-tag">
+                        REACH OUT TO US
+                    </span>
+
+                    <h2>
+                        We'd Love
+                        <span>To Hear From You.</span>
+                    </h2>
 
                     <p>
-                        Complete the form below and tell us how
-                        we can help you.
+                        Choose your preferred way to contact us.
+                        Our team will be happy to assist with
+                        your enquiries and reservations.
                     </p>
 
-                </div>
+                    <!-- TELEPHONE -->
 
+                    <div class="contact-info-card">
 
-                <form id="contactForm">
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-
-                            <label for="contactName">Your Name *</label>
-
-                            <input
-                                type="text"
-                                id="contactName"
-                                name="contactName"
-                                placeholder="Enter your name"
-                                required
-                            >
-
+                        <div class="contact-info-icon" aria-hidden="true">
+                            ☎
                         </div>
-
-
-                        <div class="form-group">
-
-                            <label for="contactEmail">Email Address *</label>
-
-                            <input
-                                type="email"
-                                id="contactEmail"
-                                name="contactEmail"
-                                placeholder="Enter your email"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-row">
-
-                        <div class="form-group">
-
-                            <label for="contactPhone">Phone Number</label>
-
-                            <input
-                                type="tel"
-                                id="contactPhone"
-                                name="contactPhone"
-                                placeholder="Enter your phone number"
-                            >
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="contactSubject">Subject *</label>
-
-                            <select
-                                id="contactSubject"
-                                name="contactSubject"
-                                required
-                            >
-
-                                <option value="">Choose a subject</option>
-                                <option value="General Enquiry">General Enquiry</option>
-                                <option value="Reservations">Reservations</option>
-                                <option value="Private Events">Private Events</option>
-                                <option value="Catering Services">Catering Services</option>
-                                <option value="Feedback">Feedback</option>
-                                <option value="Other">Other</option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="contactMessage">Your Message *</label>
-
-                        <textarea
-                            id="contactMessage"
-                            name="contactMessage"
-                            rows="6"
-                            placeholder="Write your message here..."
-                            required
-                        ></textarea>
-
-                    </div>
-
-
-                    <button type="submit" class="contact-submit-btn">
-
-                        Send Message <span>→</span>
-
-                    </button>
-
-
-                    <p class="contact-disclaimer">
-                        * Required fields. This is a demonstration contact form.
-                    </p>
-
-
-                    <div class="contact-success" id="contactSuccess" role="status" aria-live="polite">
-
-                        <span>✓</span>
 
                         <div>
-                            <h3>Message Received!</h3>
+                            <h3>Call Us</h3>
+
+                            <a href="tel:+254103684674">
+                                +254 103 684 674
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- WHATSAPP -->
+
+                    <div class="contact-info-card">
+
+                        <div class="contact-info-icon" aria-hidden="true">
+                            ◎
+                        </div>
+
+                        <div>
+                            <h3>WhatsApp Us</h3>
+
+                            <a
+                                href="https://wa.me/254708711295"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                +254 708 711 295
+                            </a>
 
                             <p>
-                                Thank you for contacting Savannah Table.
+                                Chat with us about reservations and enquiries.
                             </p>
                         </div>
 
                     </div>
 
-                </form>
+                    <!-- EMAIL -->
+
+                    <div class="contact-info-card">
+
+                        <div class="contact-info-icon" aria-hidden="true">
+                            ✉
+                        </div>
+
+                        <div>
+                            <h3>Email Us</h3>
+
+                            <a href="mailto:info@savannahtable.ke">
+                                info@savannahtable.ke
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- WEBSITE -->
+
+                    <div class="contact-info-card">
+
+                        <div class="contact-info-icon" aria-hidden="true">
+                            ◉
+                        </div>
+
+                        <div>
+                            <h3>Visit Our Website</h3>
+
+                            <a href="index.html">
+                                Savannah Table Kenya
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- OPENING HOURS -->
+
+                    <div class="contact-hours">
+
+                        <h3>Opening Hours</h3>
+
+                        <div>
+                            <span>Monday – Sunday</span>
+                            <strong>Contact Us for Details</strong>
+                        </div>
+
+                        <p>
+                            For reservations, private events and special
+                            arrangements, kindly get in touch with our team.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- CONTACT FORM -->
+
+                <div class="contact-form-wrapper">
+
+                    <div class="contact-form-heading">
+
+                        <span>SEND US A MESSAGE</span>
+
+                        <h2>Get In Touch</h2>
+
+                        <p>
+                            Complete the form below and send your enquiry
+                            directly to the Savannah Table team.
+                        </p>
+
+                    </div>
+
+                    <form id="contactForm">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="contactName">
+                                    Your Name *
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="contactName"
+                                    name="contactName"
+                                    placeholder="Enter your name"
+                                    autocomplete="name"
+                                    minlength="2"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="contactEmail">
+                                    Email Address *
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="contactEmail"
+                                    name="contactEmail"
+                                    placeholder="Enter your email"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label for="contactPhone">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="contactPhone"
+                                    name="contactPhone"
+                                    placeholder="Enter your phone number"
+                                    autocomplete="tel"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="contactSubject">
+                                    Subject *
+                                </label>
+
+                                <select
+                                    id="contactSubject"
+                                    name="contactSubject"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Choose a subject
+                                    </option>
+
+                                    <option value="General Enquiry">
+                                        General Enquiry
+                                    </option>
+
+                                    <option value="Reservations">
+                                        Reservations
+                                    </option>
+
+                                    <option value="Private Events">
+                                        Private Events
+                                    </option>
+
+                                    <option value="Catering Services">
+                                        Catering Services
+                                    </option>
+
+                                    <option value="Feedback">
+                                        Feedback
+                                    </option>
+
+                                    <option value="Other">
+                                        Other
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="contactMessage">
+                                Your Message *
+                            </label>
+
+                            <textarea
+                                id="contactMessage"
+                                name="contactMessage"
+                                rows="6"
+                                minlength="10"
+                                placeholder="Write your message here..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="contact-submit-btn"
+                        >
+                            Send Message <span>→</span>
+                        </button>
+
+                        <p class="contact-disclaimer">
+                            * Required fields. Your enquiry will be
+                            submitted to our team at info@savannahtable.ke.
+                            We look forward to hearing from you.
+                        </p>
+
+                        <div
+                            class="contact-success"
+                            id="contactSuccess"
+                            role="status"
+                            aria-live="polite"
+                        >
+                            <span>✓</span>
+
+                            <div>
+                                <h3>Message Status</h3>
+                                <p>Your message status will appear here.</p>
+                            </div>
+                        </div>
+
+                    </form>
+
+                </div>
 
             </div>
 
-        </div>
+        </section>
 
-    </section>
+        <!-- CONTACT CTA -->
 
+        <section class="contact-cta">
 
-    <!-- CONTACT CTA -->
+            <div class="contact-cta-image" aria-hidden="true"></div>
+            <div class="contact-cta-overlay" aria-hidden="true"></div>
 
-    <section class="contact-cta">
+            <div class="contact-cta-content">
 
-        <div class="contact-cta-image"></div>
+                <span>YOUR NEXT GREAT DINING EXPERIENCE</span>
 
-        <div class="contact-cta-overlay"></div>
+                <h2>
+                    We Can't Wait
+                    <span>To Welcome You.</span>
+                </h2>
 
-        <div class="contact-cta-content">
+                <p>
+                    Gather your favourite people and join us
+                    for delicious food and unforgettable moments.
+                </p>
 
-            <span>YOUR NEXT GREAT DINING EXPERIENCE</span>
+                <a href="reservations.html">
+                    Reserve Your Table
+                </a>
 
-            <h2>
-                We Can't Wait
-                <span>To Welcome You.</span>
-            </h2>
+            </div>
 
-            <p>
-                Gather your favourite people and join us
-                for delicious food and unforgettable moments.
-            </p>
+        </section>
 
-            <a href="reservations.html">
-                Reserve Your Table
-            </a>
-
-        </div>
-
-    </section>
-
+    </main>
 
     <!-- FOOTER -->
 
@@ -451,6 +511,29 @@
 
     </footer>
 
+    <!-- FLOATING WHATSAPP -->
+
+    <a
+        href="https://wa.me/254708711295"
+        class="whatsapp-float"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Savannah Table on WhatsApp"
+        title="Chat with us on WhatsApp"
+    >
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="27"
+            height="27"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+        >
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.1 0C5.55 0 .22 5.33.22 11.88c0 2.1.55 4.14 1.6 5.95L.12 24l6.32-1.66a11.88 11.88 0 0 0 5.66 1.44h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.23-6.15-3.47-8.42ZM12.1 21.75a9.84 9.84 0 0 1-5.02-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.83 9.83 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.89-9.89a9.8 9.8 0 0 1 6.99 2.9 9.8 9.8 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.9 9.89Zm5.43-7.4c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15-.2.3-.78.97-.96 1.17-.18.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.5-.9-.8-1.5-1.78-1.68-2.08-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.07-.81.38-.28.3-1.06 1.04-1.06 2.52s1.09 2.92 1.24 3.12c.15.2 2.14 3.27 5.18 4.59.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.09 1.77-.72 2.02-1.43.25-.71.25-1.32.18-1.44-.08-.13-.28-.2-.58-.35Z"/>
+        </svg>
+
+    </a>
 
     <!-- JAVASCRIPT -->
 
@@ -458,5 +541,4 @@
     <script src="js/contact.js"></script>
 
 </body>
-
 </html>

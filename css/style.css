@@ -1,13 +1,12 @@
 /* =========================================
    SAVANNAH TABLE
-   Tropical Mango Restaurant Website
+   Premium Restaurant Website
+   Global Responsive Stylesheet
 ========================================= */
 
-
-/* GOOGLE FONTS */
+/* BRAND VARIABLES */
 
 :root {
-
     --mango: #FFC928;
     --orange: #FF6B35;
     --coral: #F94144;
@@ -17,117 +16,121 @@
     --font-main: 'DM Sans', sans-serif;
     --font-heading: 'Playfair Display', serif;
 
+    --transition: all 0.3s ease;
+
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
 }
 
+/* =========================================
+   GLOBAL RESET
+========================================= */
 
-/* GLOBAL RESET */
-
-* {
-
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
 }
-
 
 html {
-
     scroll-behavior: smooth;
-
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 20px;
 }
-
 
 body {
-
+    min-height: 100%;
     font-family: var(--font-main);
     color: var(--cream);
+    background: var(--cocoa);
     overflow-x: hidden;
-
+    -webkit-font-smoothing: antialiased;
 }
-
 
 body.menu-open {
-
     overflow: hidden;
-
+    overscroll-behavior: none;
 }
-
 
 a {
-
-    text-decoration: none;
     color: inherit;
-
+    text-decoration: none;
 }
-
 
 button {
-
     font-family: inherit;
     cursor: pointer;
-
 }
 
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--mango);
+    outline-offset: 4px;
+}
 
 /* =========================================
-   HERO SECTION
+   HOMEPAGE HERO
 ========================================= */
 
 .hero-section {
-
     position: relative;
     width: 100%;
     min-height: 100vh;
+    min-height: 100svh;
     height: 100vh;
+    height: 100svh;
     overflow: hidden;
+    isolation: isolate;
     background: var(--cocoa);
-
 }
 
-
-/* BACKGROUND SLIDES */
+/* BACKGROUND SLIDESHOW */
 
 .hero-slides {
-
     position: absolute;
     inset: 0;
     z-index: 0;
-
+    overflow: hidden;
 }
 
-
 .hero-slide {
-
     position: absolute;
     inset: 0;
-
     background-size: cover;
     background-position: center;
-
+    background-repeat: no-repeat;
     opacity: 0;
-
-    transform: scale(1.08);
+    transform: scale(1.06);
 
     transition:
         opacity 1.5s ease-in-out,
         transform 7s ease;
 
+    will-change: opacity, transform;
 }
-
 
 .hero-slide.active {
-
     opacity: 1;
     transform: scale(1);
-
 }
 
-
-/* DARK IMAGE OVERLAY */
+/* IMAGE OVERLAY */
 
 .hero-overlay {
-
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -138,73 +141,64 @@ button {
             rgba(35, 17, 10, 0.88) 0%,
             rgba(35, 17, 10, 0.58) 48%,
             rgba(35, 17, 10, 0.18) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(35, 17, 10, 0.72) 0%,
+            transparent 48%,
+            rgba(35, 17, 10, 0.25) 100%
         );
-
 }
-
 
 /* =========================================
    HEADER
 ========================================= */
 
 .main-header {
-
     position: absolute;
     top: 0;
     left: 0;
-
     width: 100%;
-
-    padding: 28px 7%;
+    padding:
+        max(20px, var(--safe-top))
+        max(7%, var(--safe-left))
+        20px
+        max(7%, var(--safe-left));
 
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    z-index: 10;
-
+    z-index: 100;
 }
 
-
-/* RESTAURANT IMAGE LOGO */
+/* LOGO */
 
 .logo {
-
     display: flex;
     align-items: center;
-    gap: 12px;
-
+    justify-content: center;
     position: relative;
-    z-index: 11;
-
-    width: auto;
+    z-index: 101;
     min-width: 0;
-
 }
-
 
 .logo img {
-
     display: block;
-
-    width: 100px;
-    height: 100px;
-
-    max-width: 100%;
+    width: 110px;
+    height: 110px;
     object-fit: contain;
     object-position: center;
-
-    flex-shrink: 0;
-
 }
 
-
-/* HAMBURGER BUTTON */
+/* =========================================
+   HAMBURGER BUTTON
+========================================= */
 
 .menu-toggle {
-
     width: 55px;
     height: 55px;
+    min-width: 55px;
 
     border: none;
     border-radius: 50%;
@@ -215,111 +209,103 @@ button {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     gap: 6px;
 
-    transition: 0.3s ease;
-
+    transition: var(--transition);
+    flex-shrink: 0;
 }
-
 
 .menu-toggle:hover {
-
     background: var(--orange);
     transform: rotate(90deg);
-
 }
-
 
 .menu-toggle span {
-
     display: block;
-
     width: 21px;
     height: 2px;
-
     background: var(--cocoa);
-
     border-radius: 5px;
-
-    transition: 0.3s ease;
-
+    transition: var(--transition);
 }
-
 
 /* =========================================
    NAVIGATION PANEL
 ========================================= */
 
 .navigation-panel {
-
     position: fixed;
-
     top: 0;
-    right: -420px;
+    right: 0;
 
-    width: 390px;
-    max-width: 90%;
-
+    width: min(390px, 90vw);
     height: 100vh;
+    height: 100dvh;
+
+    max-height: 100dvh;
 
     background: var(--cream);
     color: var(--cocoa);
 
-    z-index: 30;
+    z-index: 200;
 
-    padding: 35px 35px;
+    padding:
+        max(30px, var(--safe-top))
+        35px
+        max(25px, var(--safe-bottom));
 
     display: flex;
     flex-direction: column;
 
-    transition: right 0.45s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
 
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+
+    transform: translateX(105%);
+    visibility: hidden;
+
+    transition:
+        transform 0.4s ease,
+        visibility 0.4s ease;
 }
-
 
 .navigation-panel.active {
-
-    right: 0;
-
+    transform: translateX(0);
+    visibility: visible;
 }
 
-
-/* MENU HEADER */
+/* NAVIGATION HEADER */
 
 .menu-header {
-
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    padding-bottom: 35px;
+    padding-bottom: 25px;
 
     border-bottom: 1px solid rgba(69, 37, 27, 0.15);
 
+    flex-shrink: 0;
 }
 
-
 .menu-brand {
-
     font-size: 19px;
     font-weight: 800;
     letter-spacing: 1px;
-
 }
-
 
 .menu-brand span {
-
     color: var(--orange);
-
 }
 
+/* CLOSE BUTTON */
 
 .menu-close {
-
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
 
     border: none;
     border-radius: 50%;
@@ -329,38 +315,33 @@ button {
 
     font-size: 27px;
 
-    transition: 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
+    transition: var(--transition);
 }
-
 
 .menu-close:hover {
-
     background: var(--cocoa);
     transform: rotate(90deg);
-
 }
 
-
-/* MENU LINKS */
+/* NAVIGATION LINKS */
 
 .menu-links {
-
     display: flex;
     flex-direction: column;
-
-    margin-top: 35px;
-
+    margin-top: 25px;
 }
 
-
 .menu-links a {
-
     display: flex;
     justify-content: space-between;
     align-items: center;
 
-    padding: 17px 0;
+    min-height: 55px;
+    padding: 14px 0;
 
     font-family: var(--font-heading);
     font-size: 23px;
@@ -368,115 +349,89 @@ button {
 
     border-bottom: 1px solid rgba(69, 37, 27, 0.12);
 
-    transition: 0.3s ease;
-
+    transition: var(--transition);
 }
 
-
 .menu-links a span {
-
     font-family: var(--font-main);
     font-size: 11px;
     font-weight: 700;
-
     color: var(--orange);
-
 }
-
 
 .menu-links a:hover,
 .menu-links a.active {
-
     color: var(--orange);
     padding-left: 10px;
-
 }
 
-
-/* MENU FOOTER */
+/* NAVIGATION FOOTER */
 
 .menu-footer {
-
     margin-top: auto;
-
     padding-top: 25px;
+    padding-bottom: 5px;
 
     border-top: 1px solid rgba(69, 37, 27, 0.15);
-
 }
 
-
 .menu-footer p {
-
     font-family: var(--font-heading);
     font-size: 17px;
     font-style: italic;
-
     margin-bottom: 12px;
-
 }
 
-
 .menu-footer span {
-
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
-
     color: var(--orange);
-
 }
 
-
-/* MENU BACKDROP */
+/* =========================================
+   NAVIGATION BACKDROP
+========================================= */
 
 .menu-backdrop {
-
     position: fixed;
     inset: 0;
 
     background: rgba(0, 0, 0, 0.65);
 
-    z-index: 20;
+    z-index: 150;
 
     opacity: 0;
     visibility: hidden;
 
-    transition: 0.4s ease;
-
+    transition: var(--transition);
 }
-
 
 .menu-backdrop.active {
-
     opacity: 1;
     visibility: visible;
-
 }
-
 
 /* =========================================
    HERO CONTENT
 ========================================= */
 
 .hero-content {
+    position: absolute;
+    top: 50%;
+    left: 0;
 
-    position: relative;
     z-index: 2;
 
     width: 100%;
-    max-width: 900px;
+    max-width: 950px;
 
     padding: 0 7%;
 
-    top: 50%;
     transform: translateY(-45%);
-
 }
 
-
 .hero-label {
-
     display: flex;
     align-items: center;
     gap: 12px;
@@ -488,80 +443,58 @@ button {
     letter-spacing: 3px;
 
     margin-bottom: 25px;
-
 }
-
 
 .hero-label span {
-
     width: 30px;
     height: 2px;
-
     background: var(--orange);
-
+    flex-shrink: 0;
 }
 
+/* HERO HEADING */
 
 .hero-content h1 {
-
     font-family: var(--font-heading);
-
     font-size: clamp(45px, 6vw, 82px);
-
     line-height: 1.12;
-
     font-weight: 700;
-
     color: var(--cream);
-
     margin-bottom: 25px;
-
 }
-
 
 .hero-content h1 span {
-
     color: var(--mango);
-
 }
 
+/* HERO DESCRIPTION */
 
 .hero-content > p {
-
     max-width: 550px;
-
     font-size: 16px;
     line-height: 1.9;
-
     color: rgba(255, 244, 214, 0.9);
-
     margin-bottom: 35px;
-
 }
 
-
-/* HERO BUTTONS */
+/* =========================================
+   HERO BUTTONS
+========================================= */
 
 .hero-buttons {
-
     display: flex;
     align-items: center;
     gap: 18px;
-
     flex-wrap: wrap;
-
 }
-
 
 .btn-primary,
 .btn-secondary {
-
     display: inline-flex;
     justify-content: center;
     align-items: center;
 
     min-height: 54px;
-
     padding: 0 27px;
 
     font-size: 11px;
@@ -569,101 +502,73 @@ button {
     letter-spacing: 1px;
 
     border-radius: 4px;
+    text-align: center;
 
-    transition: 0.3s ease;
-
+    transition: var(--transition);
 }
-
 
 .btn-primary {
-
     background: var(--mango);
     color: var(--cocoa);
-
 }
-
 
 .btn-primary:hover {
-
     background: var(--orange);
     color: white;
-
     transform: translateY(-4px);
-
 }
-
 
 .btn-secondary {
-
     border: 2px solid var(--cream);
     color: var(--cream);
-
 }
-
 
 .btn-secondary:hover {
-
     background: var(--cream);
     color: var(--cocoa);
-
     transform: translateY(-4px);
-
 }
-
 
 /* =========================================
    SLIDE INDICATORS
 ========================================= */
 
 .slide-indicators {
-
     position: absolute;
-
     right: 7%;
     bottom: 120px;
 
     z-index: 5;
 
     display: flex;
+    align-items: center;
     gap: 10px;
-
 }
 
-
 .slide-dot {
-
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
 
     border: none;
     border-radius: 50%;
 
     background: rgba(255, 244, 214, 0.5);
 
-    transition: 0.3s ease;
-
+    transition: var(--transition);
 }
-
 
 .slide-dot.active {
-
     width: 32px;
-
     border-radius: 10px;
-
     background: var(--mango);
-
 }
-
 
 /* =========================================
    SCROLL INDICATOR
 ========================================= */
 
 .scroll-indicator {
-
     position: absolute;
-
     left: 7%;
     bottom: 105px;
 
@@ -672,45 +577,36 @@ button {
     display: flex;
     align-items: center;
     gap: 15px;
-
 }
 
-
 .scroll-indicator span {
-
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 2px;
-
     color: var(--cream);
-
 }
-
 
 .scroll-line {
-
     width: 45px;
     height: 2px;
-
     background: var(--mango);
-
 }
 
-
 /* =========================================
-   FOOTER
+   HOMEPAGE FOOTER
 ========================================= */
 
 .hero-footer {
-
     position: absolute;
-
     left: 0;
     bottom: 0;
 
     width: 100%;
 
-    padding: 25px 7%;
+    padding:
+        25px
+        7%
+        max(25px, var(--safe-bottom));
 
     z-index: 5;
 
@@ -719,176 +615,448 @@ button {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     gap: 15px;
-
 }
-
 
 .hero-footer p,
 .hero-footer span {
-
     font-size: 9px;
     font-weight: 700;
     letter-spacing: 1px;
-
     color: rgba(255, 244, 214, 0.8);
-
 }
-
 
 .hero-footer span {
-
     color: var(--mango);
+}
+
+/* =========================================
+   FLOATING WHATSAPP BUTTON
+========================================= */
+
+.whatsapp-float {
+    position: fixed;
+
+    right: max(22px, var(--safe-right));
+    bottom: max(22px, var(--safe-bottom));
+
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: #25D366;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 999;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.whatsapp-float svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1024px) {
+
+    .hero-content {
+        max-width: 850px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(44px, 7vw, 68px);
+    }
 
 }
 
-
 /* =========================================
-   RESPONSIVE DESIGN
+   MOBILE DEVICES
 ========================================= */
 
 @media (max-width: 768px) {
 
     .main-header {
-
-        padding: 22px 5%;
-
+        padding:
+            max(20px, var(--safe-top))
+            5%
+            20px;
     }
 
     .logo img {
+        width: 90px;
+        height: 90px;
+    }
 
-        width: 82px;
-        height: 82px;
-
+    .menu-toggle {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
     }
 
     .hero-content {
-
-        padding: 0 6%;
         top: 48%;
-
+        padding: 0 6%;
+        width: 100%;
     }
-
 
     .hero-content h1 {
-
-        font-size: clamp(40px, 9vw, 62px);
-
+        font-size: clamp(38px, 8vw, 58px);
+        line-height: 1.15;
     }
-
 
     .hero-content > p {
-
         font-size: 14px;
+        line-height: 1.8;
         max-width: 450px;
-
     }
-
 
     .hero-label {
-
         font-size: 10px;
         letter-spacing: 2px;
-
+        gap: 8px;
     }
 
+    .hero-label span {
+        width: 20px;
+    }
+
+    .hero-buttons {
+        gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        min-height: 50px;
+        padding: 0 22px;
+    }
 
     .slide-indicators {
-
         right: auto;
         left: 6%;
-
         bottom: 115px;
-
     }
-
 
     .scroll-indicator {
-
         display: none;
-
     }
 
-
     .hero-footer {
-
-        padding: 20px 5%;
+        padding: 18px 5%;
+        padding-bottom: max(18px, var(--safe-bottom));
 
         flex-direction: column;
         align-items: flex-start;
-
         gap: 8px;
+    }
 
+    .hero-footer p,
+    .hero-footer span {
+        font-size: 8px;
     }
 
 }
 
-
-/* SMALL MOBILE DEVICES */
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
 
 @media (max-width: 480px) {
 
+    .main-header {
+        padding:
+            max(12px, var(--safe-top))
+            5%
+            12px;
+    }
+
     .logo img {
-
-        width: 68px;
-        height: 68px;
-
+        width: 78px;
+        height: 78px;
     }
 
     .menu-toggle {
-
-        width: 48px;
-        height: 48px;
-
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        gap: 5px;
     }
 
+    .menu-toggle span {
+        width: 19px;
+    }
+
+    .hero-content {
+        top: 47%;
+        padding: 0 6%;
+    }
 
     .hero-content h1 {
-
-        font-size: 42px;
-
+        font-size: clamp(31px, 9vw, 42px);
+        line-height: 1.15;
+        margin-bottom: 17px;
     }
 
+    .hero-content > p {
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 23px;
+    }
+
+    .hero-label {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        margin-bottom: 18px;
+    }
+
+    .hero-label span {
+        width: 15px;
+    }
 
     .hero-buttons {
-
         flex-direction: column;
-        align-items: flex-start;
-
-        gap: 12px;
-
+        align-items: stretch;
+        width: 100%;
+        gap: 11px;
     }
-
 
     .btn-primary,
     .btn-secondary {
-
-        width: 220px;
-
+        width: 100%;
+        max-width: 290px;
+        min-height: 49px;
+        font-size: 10px;
     }
 
+    /* NAVIGATION */
 
     .navigation-panel {
-
-        padding: 25px 24px;
-
+        width: min(88vw, 360px);
+        padding-left: 24px;
+        padding-right: 24px;
     }
 
+    .menu-header {
+        padding-bottom: 20px;
+    }
+
+    .menu-brand {
+        font-size: 17px;
+    }
+
+    .menu-links {
+        margin-top: 20px;
+    }
 
     .menu-links a {
-
         font-size: 20px;
-        padding: 15px 0;
-
+        min-height: 50px;
+        padding: 13px 0;
     }
 
+    .menu-footer {
+        padding-top: 20px;
+    }
+
+    .menu-footer p {
+        font-size: 15px;
+    }
+
+    /* SLIDESHOW */
+
+    .slide-indicators {
+        bottom: 110px;
+        gap: 8px;
+    }
+
+    .slide-dot {
+        width: 8px;
+        height: 8px;
+    }
+
+    .slide-dot.active {
+        width: 25px;
+    }
+
+    /* FOOTER */
+
+    .hero-footer {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
 
     .hero-footer p,
     .hero-footer span {
+        font-size: 7px;
+        letter-spacing: 0.7px;
+    }
 
+    /* WHATSAPP */
+
+    .whatsapp-float {
+        width: 52px;
+        height: 52px;
+
+        right: max(16px, var(--safe-right));
+        bottom: max(18px, var(--safe-bottom));
+    }
+
+    .whatsapp-float svg {
+        width: 27px;
+        height: 27px;
+    }
+
+}
+
+/* =========================================
+   VERY SMALL SCREENS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .hero-content > p {
+        font-size: 12px;
+    }
+
+    .hero-label {
         font-size: 8px;
+        letter-spacing: 1px;
+    }
 
+    .menu-links a {
+        font-size: 18px;
+    }
+
+    .hero-footer p,
+    .hero-footer span {
+        font-size: 6px;
+    }
+
+}
+
+/* =========================================
+   SHORT PHONE SCREENS
+========================================= */
+
+@media (max-height: 650px) and (max-width: 768px) {
+
+    .hero-content {
+        top: 50%;
+        transform: translateY(-42%);
+    }
+
+    .hero-content h1 {
+        font-size: clamp(28px, 6vw, 38px);
+        margin-bottom: 12px;
+    }
+
+    .hero-content > p {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .hero-label {
+        margin-bottom: 12px;
+    }
+
+    .hero-buttons {
+        gap: 8px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        min-height: 43px;
+    }
+
+    .slide-indicators {
+        bottom: 85px;
+    }
+
+    .hero-footer {
+        padding-top: 12px;
+        padding-bottom: max(12px, var(--safe-bottom));
+    }
+
+}
+
+/* =========================================
+   LANDSCAPE MOBILE
+========================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .hero-section {
+        height: auto;
+        min-height: 650px;
+    }
+
+    .main-header {
+        padding-top: max(10px, var(--safe-top));
+    }
+
+    .logo img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .hero-content {
+        top: 50%;
+        transform: translateY(-35%);
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-content > p {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+
+    .hero-footer {
+        padding-top: 12px;
+        padding-bottom: max(12px, var(--safe-bottom));
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 
 }

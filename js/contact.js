@@ -1,6 +1,7 @@
 /* =========================================
    SAVANNAH TABLE
-   CONTACT FORM FUNCTIONALITY
+   FUNCTIONAL CONTACT FORM
+   Sends enquiries to info@savannahtable.ke
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -12,7 +13,15 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    contactForm.addEventListener("submit", function (event) {
+    const submitButton = contactForm.querySelector(
+        'button[type="submit"], input[type="submit"]'
+    );
+
+    const originalButtonText = submitButton
+        ? submitButton.textContent
+        : "";
+
+    contactForm.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -22,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const subject = document.getElementById("contactSubject").value;
         const message = document.getElementById("contactMessage").value.trim();
 
-        // BASIC VALIDATION
+        // VALIDATION
 
         if (!name || !email || !subject || !message) {
             alert("Please complete all required fields.");
@@ -41,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        if (phone && phone.length < 7) {
+        if (phone && phone.replace(/\D/g, "").length < 7) {
             alert("Please enter a valid phone number.");
             return;
         }
@@ -51,25 +60,83 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // DISPLAY SUCCESS MESSAGE
+        // PREPARE EMAIL
 
-        contactSuccess.textContent =
-            "Thank you, " + name +
-            "! Your message has been prepared successfully. " +
-            "This demonstration form does not send or store messages.";
+        const formData = {
+            name: name,
+            email: email,
+            phone: phone || "Not provided",
+            subject: subject,
+            message: message,
+            _subject: "Savannah Table Website Enquiry: " + subject,
+            _replyto: email,
+            _template: "table"
+        };
 
-        contactSuccess.classList.add("show");
+        // SHOW SENDING STATE
 
-        // RESET FORM
+        contactSuccess.classList.remove("show");
+        
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending Message...";
+        }
 
-        contactForm.reset();
+        try {
 
-        // SCROLL TO SUCCESS MESSAGE
+            const response = await fetch(
+                "https://formsubmit.co/ajax/info@savannahtable.ke",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
 
-        contactSuccess.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
+            const result = await response.json();
+
+            if (!response.ok || result.success !== "true" && result.success !== true) {
+                throw new Error("Message submission failed.");
+            }
+
+            // SUCCESS
+
+            contactSuccess.textContent =
+                "Thank you, " + name +
+                "! Your message has been submitted successfully. " +
+                "Savannah Table will get back to you soon.";
+
+            contactSuccess.classList.add("show");
+
+            contactForm.reset();
+
+            contactSuccess.scrollIntoView({
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                    ? "auto"
+                    : "smooth",
+                block: "center"
+            });
+
+        } catch (error) {
+
+            console.error("Contact form error:", error);
+
+            contactSuccess.textContent =
+                "Sorry, your message could not be sent. Please contact us directly at info@savannahtable.ke or WhatsApp +254708711295.";
+
+            contactSuccess.classList.add("show");
+
+        } finally {
+
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText || "Send Message";
+            }
+
+        }
 
     });
 

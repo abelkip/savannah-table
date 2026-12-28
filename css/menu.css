@@ -1,7 +1,28 @@
 /* =========================================
    SAVANNAH TABLE
    OUR MENU PAGE
+   RESPONSIVE DESIGN
 ========================================= */
+
+
+/* GLOBAL MENU PAGE SAFETY
+========================================= */
+
+.menu-page,
+body {
+    overflow-x: hidden;
+}
+
+.menu-page img,
+body img {
+    max-width: 100%;
+}
+
+.menu-page *,
+.menu-page *::before,
+.menu-page *::after {
+    box-sizing: border-box;
+}
 
 
 /* MENU HERO
@@ -9,6 +30,7 @@
 
 .menu-hero {
     min-height: 78vh;
+    min-height: 78svh;
     position: relative;
     display: flex;
     align-items: center;
@@ -19,9 +41,7 @@
 .menu-hero-image {
     position: absolute;
     inset: 0;
-    background:
-        url("../assets/images/pizza.jpg")
-        center/cover no-repeat;
+    background: url("../assets/images/pizza.jpg") center / cover no-repeat;
     transform: scale(1.03);
 }
 
@@ -30,17 +50,18 @@
     inset: 0;
     background: linear-gradient(
         90deg,
-        rgba(35, 19, 12, 0.88),
-        rgba(35, 19, 12, 0.55),
-        rgba(35, 19, 12, 0.12)
+        rgba(35, 19, 12, 0.90),
+        rgba(35, 19, 12, 0.62),
+        rgba(35, 19, 12, 0.18)
     );
 }
 
 .menu-hero-content {
     position: relative;
     z-index: 2;
+    width: 100%;
     max-width: 850px;
-    padding: 100px 9%;
+    padding: clamp(90px, 10vw, 130px) 9%;
     color: #fff;
 }
 
@@ -50,6 +71,7 @@
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 3px;
+    line-height: 1.5;
     margin-bottom: 25px;
 }
 
@@ -58,6 +80,7 @@
     font-size: clamp(3.2rem, 7vw, 6.5rem);
     line-height: 1.08;
     margin-bottom: 25px;
+    overflow-wrap: break-word;
 }
 
 .menu-hero-content h1 span {
@@ -75,7 +98,9 @@
 .menu-hero-button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 18px;
+    min-height: 48px;
     padding: 16px 27px;
     border-radius: 50px;
     background: var(--mango);
@@ -84,7 +109,7 @@
     font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: 0.3s ease;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 .menu-hero-button:hover {
@@ -98,24 +123,26 @@
 ========================================= */
 
 .menu-intro {
-    padding: 100px 8%;
+    padding: clamp(65px, 9vw, 100px) 8%;
     text-align: center;
     background: var(--cream);
 }
 
 .menu-intro .section-label,
 .food-menu-heading .section-label {
+    display: inline-block;
     color: var(--orange);
     font-weight: 800;
     letter-spacing: 2px;
     font-size: 0.78rem;
+    line-height: 1.6;
 }
 
 .menu-intro h2,
 .food-menu-heading h2 {
     font-family: "Playfair Display", serif;
     color: var(--cocoa);
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(2.3rem, 5vw, 4rem);
     line-height: 1.2;
     margin: 18px 0;
 }
@@ -138,13 +165,14 @@
 ========================================= */
 
 .food-menu-section {
-    padding: 95px 8%;
+    padding: clamp(65px, 9vw, 95px) 8%;
     background: #fffaf0;
 }
 
 .food-menu-heading {
+    max-width: 750px;
+    margin: 0 auto 45px;
     text-align: center;
-    margin-bottom: 45px;
 }
 
 .food-menu-heading p {
@@ -162,20 +190,25 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 55px;
+    max-width: 1000px;
+    margin: 0 auto 55px;
 }
 
 .menu-filter {
+    flex: 0 0 auto;
+    min-height: 44px;
     border: 2px solid #f0dcb8;
     border-radius: 50px;
-    padding: 12px 24px;
+    padding: 11px 24px;
     background: transparent;
     color: var(--cocoa);
     font-family: "DM Sans", sans-serif;
     font-size: 0.86rem;
     font-weight: 700;
     cursor: pointer;
-    transition: 0.3s ease;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 .menu-filter:hover,
@@ -183,7 +216,11 @@
     background: var(--orange);
     border-color: var(--orange);
     color: #fff;
-    transform: translateY(-2px);
+}
+
+.menu-filter:focus-visible {
+    outline: 3px solid var(--mango);
+    outline-offset: 4px;
 }
 
 
@@ -194,11 +231,14 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
+    width: 100%;
     max-width: 1250px;
     margin: auto;
+    align-items: stretch;
 }
 
 .food-card {
+    min-width: 0;
     overflow: hidden;
     background: #fff;
     border-radius: 18px;
@@ -207,7 +247,7 @@
 }
 
 .food-card:hover {
-    transform: translateY(-9px);
+    transform: translateY(-7px);
     box-shadow: 0 18px 40px rgba(69, 37, 27, 0.13);
 }
 
@@ -220,6 +260,7 @@
 ========================================= */
 
 .food-card-image {
+    width: 100%;
     height: 245px;
     position: relative;
     overflow: hidden;
@@ -231,17 +272,19 @@
     height: 100%;
     display: block;
     object-fit: cover;
+    object-position: center;
     transition: transform 0.5s ease;
 }
 
 .food-card:hover .food-card-image img {
-    transform: scale(1.08);
+    transform: scale(1.06);
 }
 
 .food-category-tag {
     position: absolute;
     top: 17px;
     left: 17px;
+    max-width: calc(100% - 34px);
     padding: 8px 14px;
     border-radius: 50px;
     background: var(--mango);
@@ -249,6 +292,7 @@
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 1px;
+    overflow-wrap: break-word;
 }
 
 
@@ -268,12 +312,15 @@
 }
 
 .food-card-title h3 {
+    min-width: 0;
     font-family: "Playfair Display", serif;
     color: var(--cocoa);
     font-size: 1.25rem;
+    line-height: 1.35;
 }
 
 .food-price {
+    flex: 0 0 auto;
     color: var(--coral);
     font-weight: 800;
     font-size: 0.95rem;
@@ -295,12 +342,18 @@
     letter-spacing: 1px;
 }
 
+
+/* EMPTY MENU MESSAGE
+========================================= */
+
 .menu-empty-message {
     display: none;
+    width: 100%;
     text-align: center;
     color: var(--cocoa);
     padding: 40px 15px;
     font-weight: 700;
+    line-height: 1.7;
 }
 
 .menu-empty-message.show {
@@ -313,21 +366,25 @@
 
 .chef-special {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     background: var(--mango);
     min-height: 520px;
 }
 
 .chef-special-image {
+    min-width: 0;
     min-height: 450px;
     overflow: hidden;
+    background: #e7bd45;
 }
 
 .chef-special-image img {
     width: 100%;
     height: 100%;
+    min-height: 450px;
     display: block;
     object-fit: cover;
+    object-position: center;
 }
 
 .chef-special-content {
@@ -343,6 +400,7 @@
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 2px;
+    line-height: 1.6;
     margin-bottom: 22px;
 }
 
@@ -367,7 +425,9 @@
 .chef-special-content a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 15px;
+    min-height: 48px;
     padding: 16px 25px;
     border-radius: 50px;
     background: var(--cocoa);
@@ -376,7 +436,7 @@
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 1px;
-    transition: 0.3s ease;
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
 .chef-special-content a:hover {
@@ -390,17 +450,18 @@
 
 .menu-cta {
     position: relative;
-    padding: 110px 8%;
+    padding: clamp(75px, 10vw, 110px) 8%;
     background:
         linear-gradient(
-            rgba(69, 37, 27, 0.83),
-            rgba(69, 37, 27, 0.83)
+            rgba(69, 37, 27, 0.86),
+            rgba(69, 37, 27, 0.86)
         ),
-        url("../assets/images/dining.jpg") center/cover no-repeat;
+        url("../assets/images/dining.jpg") center / cover no-repeat;
     text-align: center;
 }
 
 .menu-cta-content {
+    width: 100%;
     max-width: 750px;
     margin: auto;
 }
@@ -410,11 +471,12 @@
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 2px;
+    line-height: 1.6;
 }
 
 .menu-cta-content h2 {
     font-family: "Playfair Display", serif;
-    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-size: clamp(2.5rem, 6vw, 5rem);
     color: #fff;
     line-height: 1.15;
     margin: 22px 0;
@@ -433,7 +495,9 @@
 .menu-cta-content a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 15px;
+    min-height: 48px;
     padding: 17px 28px;
     border-radius: 50px;
     background: var(--coral);
@@ -442,7 +506,7 @@
     font-weight: 800;
     letter-spacing: 1px;
     text-decoration: none;
-    transition: 0.3s ease;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
 }
 
 .menu-cta-content a:hover {
@@ -470,93 +534,314 @@
     color: #f8e7d5;
     font-size: 0.72rem;
     letter-spacing: 1px;
+    line-height: 1.7;
 }
 
 
-/* RESPONSIVE DESIGN
+/* TABLET RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 1000px) {
 
     .food-menu-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
     }
 
     .chef-special-content {
         padding: 60px 9%;
     }
 
+    .chef-special-content h2 {
+        font-size: clamp(2.4rem, 4.5vw, 3.5rem);
+    }
+
 }
 
+
+/* MOBILE RESPONSIVENESS
+========================================= */
 
 @media (max-width: 700px) {
 
     .menu-hero {
         min-height: 75vh;
+        min-height: 75svh;
+    }
+
+    .menu-hero-overlay {
+        background: linear-gradient(
+            90deg,
+            rgba(35, 19, 12, 0.88),
+            rgba(35, 19, 12, 0.58)
+        );
     }
 
     .menu-hero-content {
-        padding: 90px 7%;
+        padding: 85px 7%;
+    }
+
+    .menu-hero-label {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    .menu-hero-content h1 {
+        font-size: clamp(2.8rem, 11vw, 4.5rem);
+        line-height: 1.12;
+        margin-bottom: 20px;
+    }
+
+    .menu-hero-content p {
+        font-size: 0.95rem;
+        line-height: 1.8;
+        margin-bottom: 27px;
     }
 
     .menu-intro {
-        padding: 75px 7%;
+        padding: 70px 7%;
+    }
+
+    .menu-intro h2,
+    .food-menu-heading h2 {
+        font-size: clamp(2.1rem, 8vw, 3rem);
+    }
+
+    .menu-intro p,
+    .food-menu-heading p {
+        font-size: 0.94rem;
     }
 
     .food-menu-section {
-        padding: 75px 6%;
+        padding: 70px 6%;
     }
 
-    .food-menu-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
+    .food-menu-heading {
+        margin-bottom: 32px;
     }
 
-    .food-card-image {
-        height: 250px;
-    }
+    /* Scrollable filters for smaller screens */
 
     .menu-filter-container {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
         gap: 9px;
-        margin-bottom: 38px;
+        width: calc(100% + 6%);
+        margin: 0 -3% 35px;
+        padding: 8px 3% 15px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: var(--orange) #f0e4d2;
     }
 
     .menu-filter {
-        padding: 10px 17px;
+        padding: 10px 18px;
+        min-height: 43px;
         font-size: 0.78rem;
     }
 
+    .food-menu-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        max-width: 480px;
+    }
+
+    .food-card {
+        border-radius: 16px;
+    }
+
+    .food-card-image {
+        height: auto;
+        aspect-ratio: 16 / 10;
+        min-height: 190px;
+        max-height: 280px;
+    }
+
+    .food-card-content {
+        padding: 22px 20px 24px;
+    }
+
+    .food-card-title h3 {
+        font-size: 1.2rem;
+    }
+
+    .food-card-content p {
+        font-size: 0.88rem;
+    }
+
     .chef-special {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .chef-special-image {
-        height: 330px;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+    }
+
+    .chef-special-image img {
         min-height: 0;
     }
 
     .chef-special-content {
-        padding: 65px 8%;
+        padding: 55px 8%;
+    }
+
+    .chef-special-content h2 {
+        font-size: clamp(2.4rem, 9vw, 3.5rem);
+    }
+
+    .chef-special-content p {
+        font-size: 0.94rem;
     }
 
     .menu-cta {
-        padding: 85px 7%;
+        padding: 80px 7%;
+        background-position: center;
+    }
+
+    .menu-cta-content h2 {
+        font-size: clamp(2.4rem, 9vw, 3.8rem);
+    }
+
+    .menu-cta-content p {
+        font-size: 0.94rem;
     }
 
     .menu-footer-bottom {
         justify-content: center;
         text-align: center;
         padding: 25px 6%;
+        gap: 10px;
     }
 
 }
 
 
+/* SMALL PHONES
+========================================= */
+
 @media (max-width: 400px) {
+
+    .menu-hero-content {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .menu-hero-content h1 {
+        font-size: clamp(2.5rem, 11vw, 3.2rem);
+    }
+
+    .menu-hero-button,
+    .chef-special-content a,
+    .menu-cta-content a {
+        max-width: 100%;
+        padding: 14px 21px;
+        font-size: 0.72rem;
+    }
+
+    .menu-intro {
+        padding: 60px 6%;
+    }
+
+    .food-menu-section {
+        padding: 60px 5%;
+    }
+
+    .food-card-image {
+        min-height: 175px;
+    }
+
+    .food-card-content {
+        padding: 20px 17px 22px;
+    }
+
+    .food-card-title {
+        gap: 8px;
+    }
+
+    .food-card-title h3 {
+        font-size: 1.12rem;
+    }
+
+    .food-price {
+        font-size: 0.88rem;
+    }
+
+    .chef-special-content {
+        padding: 48px 7%;
+    }
+
+    .menu-cta {
+        padding: 70px 6%;
+    }
+
+}
+
+
+/* VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 340px) {
 
     .food-card-title {
         flex-direction: column;
-        gap: 8px;
+        gap: 5px;
+    }
+
+    .menu-filter {
+        padding: 9px 15px;
+        font-size: 0.74rem;
+    }
+
+    .menu-hero-content h1 {
+        font-size: 2.35rem;
+    }
+
+}
+
+
+/* LANDSCAPE PHONE SUPPORT
+========================================= */
+
+@media (max-width: 900px) and (orientation: landscape) {
+
+    .menu-hero {
+        min-height: 115vh;
+        min-height: 115svh;
+    }
+
+    .menu-hero-content {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+}
+
+
+/* ACCESSIBILITY: REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .food-card,
+    .food-card-image img,
+    .menu-filter,
+    .menu-hero-button,
+    .chef-special-content a,
+    .menu-cta-content a {
+        transition: none;
+    }
+
+    .food-card:hover,
+    .menu-filter:hover,
+    .menu-hero-button:hover,
+    .chef-special-content a:hover,
+    .menu-cta-content a:hover {
+        transform: none;
     }
 
 }

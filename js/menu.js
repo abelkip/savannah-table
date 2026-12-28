@@ -1,6 +1,7 @@
 /* =========================================
    SAVANNAH TABLE
    MENU CATEGORY FILTER SYSTEM
+   RESPONSIVE & ACCESSIBLE
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -9,63 +10,112 @@ document.addEventListener("DOMContentLoaded", function () {
     const foodCards = document.querySelectorAll(".food-card");
     const emptyMessage = document.getElementById("menuEmptyMessage");
 
+    // STOP IF THE MENU FILTERS ARE NOT PRESENT
+
+    if (!filterButtons.length || !foodCards.length) {
+        return;
+    }
+
     // FILTER FOOD ITEMS
 
-    filterButtons.forEach(function (button) {
+    function filterMenu(button) {
 
-        button.addEventListener("click", function () {
+        const selectedCategory = button.getAttribute("data-filter");
 
-            const selectedCategory = this.getAttribute("data-filter");
+        if (!selectedCategory) {
+            return;
+        }
 
-            let visibleItems = 0;
+        let visibleItems = 0;
 
-            // UPDATE ACTIVE BUTTON
+        // UPDATE ACTIVE FILTER BUTTON
 
-            filterButtons.forEach(function (filterButton) {
-                filterButton.classList.remove("active");
-            });
+        filterButtons.forEach(function (filterButton) {
 
-            this.classList.add("active");
+            const isActive = filterButton === button;
 
+            filterButton.classList.toggle("active", isActive);
 
-            // FILTER FOOD CARDS
+            filterButton.setAttribute(
+                "aria-pressed",
+                isActive ? "true" : "false"
+            );
 
-            foodCards.forEach(function (card) {
-
-                const cardCategory = card.getAttribute("data-category");
-
-                if (
-                    selectedCategory === "all" ||
-                    cardCategory === selectedCategory
-                ) {
-
-                    card.classList.remove("hidden");
-
-                    visibleItems++;
-
-                } else {
-
-                    card.classList.add("hidden");
-
-                }
-
-            });
+        });
 
 
-            // HANDLE EMPTY CATEGORY
+        // FILTER FOOD CARDS
 
-            if (emptyMessage) {
+        foodCards.forEach(function (card) {
 
-                if (visibleItems === 0) {
-                    emptyMessage.classList.add("show");
-                } else {
-                    emptyMessage.classList.remove("show");
-                }
+            const cardCategory = card.getAttribute("data-category");
 
+            const shouldDisplay =
+                selectedCategory === "all" ||
+                cardCategory === selectedCategory;
+
+            card.classList.toggle("hidden", !shouldDisplay);
+
+            if (shouldDisplay) {
+                visibleItems++;
             }
 
         });
 
+
+        // HANDLE EMPTY CATEGORY
+
+        if (emptyMessage) {
+
+            const isEmpty = visibleItems === 0;
+
+            emptyMessage.classList.toggle("show", isEmpty);
+
+            emptyMessage.setAttribute(
+                "aria-hidden",
+                isEmpty ? "false" : "true"
+            );
+
+        }
+
+
+        // KEEP SELECTED FILTER VISIBLE ON MOBILE
+
+        if (window.innerWidth <= 700) {
+
+            button.scrollIntoView({
+                behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "instant" : "smooth",
+                block: "nearest",
+                inline: "center"
+            });
+
+        }
+
+    }
+
+
+    // ATTACH FILTER EVENTS
+
+    filterButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+            filterMenu(this);
+        });
+
     });
+
+
+    // INITIALISE DEFAULT FILTER
+
+    const defaultButton =
+        document.querySelector('.menu-filter[data-filter="all"]') ||
+        document.querySelector(".menu-filter.active") ||
+        filterButtons[0];
+
+    if (defaultButton) {
+        filterMenu(defaultButton);
+    }
 
 });

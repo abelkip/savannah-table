@@ -4,164 +4,117 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SAVANNAH TABLE | A Taste Worth Gathering For</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <meta name="description" content="Welcome to Savannah Table. Experience delicious African cuisine, grilled delicacies and exceptional dining.">
+    <title>Savannah Table Kenya | A Taste Worth Gathering For</title>
+
+    <meta name="description" content="Welcome to Savannah Table Kenya. Enjoy delicious African cuisine, grilled delicacies and exceptional dining experiences. Explore our menu and reserve your table.">
+
+    <meta name="keywords" content="Savannah Table Kenya, restaurant, African cuisine, grilled food, dining, restaurant reservations, food">
+
+    <meta name="author" content="Savannah Table Kenya">
+
+    <meta name="theme-color" content="#45251B">
+
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href="https://savannah-table-kenya.netlify.app/">
+
+    <!-- OPEN GRAPH -->
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:title" content="Savannah Table Kenya | A Taste Worth Gathering For">
+
+    <meta property="og:description" content="Discover unforgettable flavours, freshly prepared dishes and beautiful dining experiences at Savannah Table Kenya.">
+
+    <meta property="og:url" content="https://savannah-table-kenya.netlify.app/">
+
+    <meta property="og:site_name" content="Savannah Table Kenya">
+
+    <meta property="og:image" content="https://savannah-table-kenya.netlify.app/assets/images/grilled.jpg">
 
     <!-- GOOGLE FONTS -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
+
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- MAIN CSS -->
+    <!-- MAIN STYLESHEET -->
 
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- HEADER AND LOGO STYLING -->
-
-    <style>
-
-        .main-header {
-            min-height: 170px;
-            padding: 10px 7%;
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: flex-end;
-            align-items: flex-start;
-            z-index: 10;
-        }
-
-        .logo {
-            position: absolute;
-            left: 50%;
-            top: 5px;
-            transform: translateX(-50%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            z-index: 11;
-        }
-
-        .logo img {
-            width: 150px;
-            height: 150px;
-            max-width: none;
-            object-fit: contain;
-            object-position: center;
-            display: block;
-        }
-
-        .menu-toggle {
-            position: relative;
-            z-index: 12;
-            margin-top: 35px;
-        }
-
-        @media (max-width: 768px) {
-
-            .main-header {
-                min-height: 145px;
-                padding: 10px 5%;
-            }
-
-            .logo {
-                top: 5px;
-            }
-
-            .logo img {
-                width: 125px;
-                height: 125px;
-            }
-
-            .menu-toggle {
-                margin-top: 25px;
-            }
-
-        }
-
-        @media (max-width: 480px) {
-
-            .main-header {
-                min-height: 120px;
-                padding: 8px 5%;
-            }
-
-            .logo img {
-                width: 105px;
-                height: 105px;
-            }
-
-            .menu-toggle {
-                width: 45px;
-                height: 45px;
-                margin-top: 20px;
-            }
-
-        }
-
-    </style>
 
 </head>
 
 <body>
 
-    <!-- HERO SECTION -->
+    <!-- =====================================
+         HOMEPAGE HERO
+    ====================================== -->
 
     <section class="hero-section">
 
         <!-- BACKGROUND SLIDESHOW -->
 
-        <div class="hero-slides">
+        <div class="hero-slides" aria-hidden="true">
 
             <div class="hero-slide active"
-                style="background-image: url('assets/images/grilled.jpg');">
+                 style="background-image: url('assets/images/grilled.jpg');">
             </div>
 
             <div class="hero-slide"
-                style="background-image: url('assets/images/steak.jpg');">
+                 style="background-image: url('assets/images/steak.jpg');">
             </div>
 
             <div class="hero-slide"
-                style="background-image: url('assets/images/burgers.jpg');">
+                 style="background-image: url('assets/images/burgers.jpg');">
             </div>
 
             <div class="hero-slide"
-                style="background-image: url('assets/images/pizza.jpg');">
+                 style="background-image: url('assets/images/pizza.jpg');">
             </div>
 
             <div class="hero-slide"
-                style="background-image: url('assets/images/beef.jpg');">
+                 style="background-image: url('assets/images/beef.jpg');">
             </div>
 
         </div>
 
-        <!-- HERO OVERLAY -->
+        <!-- DARK OVERLAY -->
 
-        <div class="hero-overlay"></div>
+        <div class="hero-overlay" aria-hidden="true"></div>
 
-        <!-- HEADER -->
+
+        <!-- =====================================
+             HEADER
+        ====================================== -->
 
         <header class="main-header">
 
-            <!-- CENTRED RESTAURANT LOGO -->
+            <!-- LOGO -->
 
-            <a href="index.html" class="logo">
+            <a href="index.html"
+               class="logo"
+               aria-label="Savannah Table homepage">
 
-                <img src="assets/images/logo.png" alt="Savannah Table Restaurant Logo">
+                <img src="assets/images/logo.png"
+                     alt="Savannah Table Restaurant"
+                     fetchpriority="high">
 
             </a>
 
-            <!-- HAMBURGER BUTTON -->
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+            <!-- MOBILE NAVIGATION BUTTON -->
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navigationPanel">
 
                 <span></span>
                 <span></span>
@@ -171,41 +124,80 @@
 
         </header>
 
-        <!-- SIDE NAVIGATION -->
 
-        <div class="menu-backdrop" id="menuBackdrop"></div>
+        <!-- =====================================
+             NAVIGATION
+        ====================================== -->
 
-        <nav class="navigation-panel" id="navigationPanel">
+        <div class="menu-backdrop"
+             id="menuBackdrop"
+             aria-hidden="true">
+        </div>
+
+
+        <nav class="navigation-panel"
+             id="navigationPanel"
+             aria-label="Main navigation"
+             aria-hidden="true">
+
+            <!-- NAVIGATION HEADER -->
 
             <div class="menu-header">
 
                 <div class="menu-brand">
+
                     SAVANNAH <span>TABLE</span>
+
                 </div>
 
-                <button class="menu-close" id="menuClose" aria-label="Close navigation">
+                <button class="menu-close"
+                        id="menuClose"
+                        type="button"
+                        aria-label="Close navigation">
+
                     &times;
+
                 </button>
 
             </div>
 
+
+            <!-- NAVIGATION LINKS -->
+
             <div class="menu-links">
 
-                <a href="index.html" class="active">Home <span>01</span></a>
+                <a href="index.html" class="active" aria-current="page">
+                    Home <span>01</span>
+                </a>
 
-                <a href="about.html">About Us <span>02</span></a>
+                <a href="about.html">
+                    About Us <span>02</span>
+                </a>
 
-                <a href="menu.html">Our Menu <span>03</span></a>
+                <a href="menu.html">
+                    Our Menu <span>03</span>
+                </a>
 
-                <a href="services.html">Our Services <span>04</span></a>
+                <a href="services.html">
+                    Our Services <span>04</span>
+                </a>
 
-                <a href="gallery.html">Gallery <span>05</span></a>
+                <a href="gallery.html">
+                    Gallery <span>05</span>
+                </a>
 
-                <a href="reservations.html">Reservations <span>06</span></a>
+                <a href="reservations.html">
+                    Reservations <span>06</span>
+                </a>
 
-                <a href="contact.html">Contact Us <span>07</span></a>
+                <a href="contact.html">
+                    Contact Us <span>07</span>
+                </a>
 
             </div>
+
+
+            <!-- NAVIGATION FOOTER -->
 
             <div class="menu-footer">
 
@@ -217,7 +209,10 @@
 
         </nav>
 
-        <!-- HERO CONTENT -->
+
+        <!-- =====================================
+             HERO CONTENT
+        ====================================== -->
 
         <div class="hero-content">
 
@@ -231,49 +226,93 @@
 
             </div>
 
+
             <h1>
+
                 Where Great Food<br>
+
                 Meets <span>Great Moments.</span>
+
             </h1>
 
+
             <p>
+
                 Discover unforgettable flavours, freshly prepared dishes
                 and an atmosphere made for sharing beautiful moments.
+
             </p>
+
+
+            <!-- HERO ACTION BUTTONS -->
 
             <div class="hero-buttons">
 
                 <a href="menu.html" class="btn-primary">
+
                     EXPLORE OUR MENU
+
                 </a>
 
+
                 <a href="reservations.html" class="btn-secondary">
+
                     RESERVE A TABLE
+
                 </a>
 
             </div>
 
         </div>
 
-        <!-- SLIDE INDICATORS -->
 
-        <div class="slide-indicators" id="slideIndicators">
+        <!-- =====================================
+             SLIDESHOW INDICATORS
+        ====================================== -->
 
-            <button class="slide-dot active" data-slide="0" aria-label="Show slide 1"></button>
+        <div class="slide-indicators"
+             id="slideIndicators"
+             aria-label="Homepage slideshow controls">
 
-            <button class="slide-dot" data-slide="1" aria-label="Show slide 2"></button>
+            <button class="slide-dot active"
+                    type="button"
+                    data-slide="0"
+                    aria-label="Show slide 1"
+                    aria-current="true">
+            </button>
 
-            <button class="slide-dot" data-slide="2" aria-label="Show slide 3"></button>
+            <button class="slide-dot"
+                    type="button"
+                    data-slide="1"
+                    aria-label="Show slide 2">
+            </button>
 
-            <button class="slide-dot" data-slide="3" aria-label="Show slide 4"></button>
+            <button class="slide-dot"
+                    type="button"
+                    data-slide="2"
+                    aria-label="Show slide 3">
+            </button>
 
-            <button class="slide-dot" data-slide="4" aria-label="Show slide 5"></button>
+            <button class="slide-dot"
+                    type="button"
+                    data-slide="3"
+                    aria-label="Show slide 4">
+            </button>
+
+            <button class="slide-dot"
+                    type="button"
+                    data-slide="4"
+                    aria-label="Show slide 5">
+            </button>
 
         </div>
 
-        <!-- SCROLL INDICATOR -->
 
-        <div class="scroll-indicator">
+        <!-- =====================================
+             SCROLL INDICATOR
+        ====================================== -->
+
+        <div class="scroll-indicator" aria-hidden="true">
 
             <span>SCROLL TO DISCOVER</span>
 
@@ -281,13 +320,18 @@
 
         </div>
 
-        <!-- FOOTER -->
+
+        <!-- =====================================
+             FOOTER
+        ====================================== -->
 
         <footer class="hero-footer">
 
             <p>
-                &copy; <span id="currentYear"></span> SAVANNAH TABLE.
-                ALL RIGHTS RESERVED.
+
+                &copy; <span id="currentYear"></span>
+                SAVANNAH TABLE. ALL RIGHTS RESERVED.
+
             </p>
 
             <span>WEBSITE BY CODE-BREAK TECHNOLOGIES</span>
@@ -296,7 +340,31 @@
 
     </section>
 
-    <!-- JAVASCRIPT -->
+
+    <!-- =====================================
+         FLOATING WHATSAPP BUTTON
+    ====================================== -->
+
+    <a href="https://wa.me/254708711295"
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with Savannah Table on WhatsApp">
+
+        <svg viewBox="0 0 32 32"
+             xmlns="http://www.w3.org/2000/svg"
+             aria-hidden="true">
+
+            <path d="M16 .5C7.45.5.5 7.36.5 15.81c0 2.72.72 5.38 2.09 7.73L.4 31.5l8.18-2.14a15.8 15.8 0 0 0 7.42 1.84h.01c8.54 0 15.49-6.86 15.49-15.31A15.2 15.2 0 0 0 26.9 4.99 15.4 15.4 0 0 0 16 .5zm0 27.99h-.01a13.1 13.1 0 0 1-6.67-1.82l-.48-.28-4.86 1.27 1.3-4.71-.31-.49a12.7 12.7 0 0 1-1.97-6.65C3 8.82 8.84 3.05 16 3.05c3.47 0 6.73 1.34 9.18 3.77a12.55 12.55 0 0 1 3.8 8.98c0 7.01-5.83 12.69-12.98 12.69zm7.12-9.5c-.39-.19-2.3-1.12-2.66-1.25-.36-.13-.62-.19-.88.19-.26.38-1.01 1.25-1.24 1.51-.23.25-.46.28-.85.09-.39-.19-1.64-.6-3.13-1.92-1.16-1.03-1.94-2.3-2.17-2.68-.23-.38-.02-.59.17-.78.17-.17.39-.44.59-.66.19-.22.26-.38.39-.63.13-.25.07-.47-.03-.66-.1-.19-.88-2.1-1.21-2.87-.32-.75-.64-.65-.88-.66h-.75c-.26 0-.68.09-1.04.47-.36.38-1.37 1.31-1.37 3.19s1.4 3.7 1.59 3.95c.2.25 2.76 4.16 6.69 5.83.93.4 1.66.64 2.23.82.94.29 1.8.25 2.48.15.75-.11 2.3-.94 2.62-1.85.32-.91.32-1.69.23-1.85-.1-.16-.36-.25-.75-.44z"/>
+
+        </svg>
+
+    </a>
+
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
 
     <script src="js/script.js"></script>
 

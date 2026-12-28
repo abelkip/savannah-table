@@ -8,69 +8,91 @@ document.addEventListener("DOMContentLoaded", function () {
     const dots = document.querySelectorAll(".slide-dot");
 
     let currentSlide = 0;
-    let slideInterval;
+    let slideInterval = null;
+
+    const slideDuration = 5000;
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     function showSlide(index) {
 
-        slides.forEach(slide => {
-            slide.classList.remove("active");
-        });
-
-        dots.forEach(dot => {
-            dot.classList.remove("active");
-        });
-
-        slides[index].classList.add("active");
-
-        if (dots[index]) {
-            dots[index].classList.add("active");
+        if (!slides.length || index < 0 || index >= slides.length) {
+            return;
         }
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === index);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+            dot.setAttribute("aria-current", i === index ? "true" : "false");
+        });
 
         currentSlide = index;
     }
 
     function nextSlide() {
 
-        let next = (currentSlide + 1) % slides.length;
+        if (slides.length <= 1) {
+            return;
+        }
 
-        showSlide(next);
+        const nextIndex = (currentSlide + 1) % slides.length;
 
+        showSlide(nextIndex);
+    }
+
+    function stopSlideshow() {
+
+        if (slideInterval) {
+            clearInterval(slideInterval);
+            slideInterval = null;
+        }
     }
 
     function startSlideshow() {
 
-        slideInterval = setInterval(nextSlide, 5000);
+        stopSlideshow();
 
+        if (slides.length > 1 && !prefersReducedMotion) {
+            slideInterval = setInterval(nextSlide, slideDuration);
+        }
     }
 
     function resetSlideshow() {
 
-        clearInterval(slideInterval);
-
+        stopSlideshow();
         startSlideshow();
-
     }
 
-    // START AUTOMATIC SLIDESHOW
+    // Initialize slideshow
 
     if (slides.length > 0) {
 
+        showSlide(0);
         startSlideshow();
 
     }
 
-    // CLICKABLE SLIDE INDICATORS
+    // Clickable slide indicators
 
-    dots.forEach(dot => {
+    dots.forEach((dot, index) => {
 
         dot.addEventListener("click", function () {
 
-            const slideIndex = parseInt(this.dataset.slide, 10);
+            const slideIndex = Number.parseInt(
+                this.dataset.slide,
+                10
+            );
 
-            if (!Number.isNaN(slideIndex) && slides[slideIndex]) {
+            if (
+                Number.isInteger(slideIndex) &&
+                slides[slideIndex]
+            ) {
 
                 showSlide(slideIndex);
-
                 resetSlideshow();
 
             }
@@ -79,9 +101,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
     });
 
+    // Pause slideshow when the browser tab is inactive
+
+    document.addEventListener("visibilitychange", function () {
+
+        if (document.hidden) {
+            stopSlideshow();
+        } else {
+            startSlideshow();
+        }
+
+    });
+
 
     // =========================================
-    // HAMBURGER NAVIGATION
+    // MOBILE AND DESKTOP NAVIGATION
     // =========================================
 
     const menuToggle = document.getElementById("menuToggle");
@@ -91,15 +125,34 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function openMenu() {
 
+        if (!navigationPanel || !menuBackdrop || !menuToggle) {
+            return;
+        }
+
         navigationPanel.classList.add("active");
         menuBackdrop.classList.add("active");
         menuToggle.classList.add("active");
 
         document.body.classList.add("menu-open");
 
+        menuToggle.setAttribute("aria-expanded", "true");
+        navigationPanel.setAttribute("aria-hidden", "false");
+
+        // Move keyboard focus into the navigation
+
+        const firstLink = navigationPanel.querySelector("a");
+
+        if (firstLink) {
+            firstLink.focus();
+        }
+
     }
 
     function closeMenu() {
+
+        if (!navigationPanel || !menuBackdrop || !menuToggle) {
+            return;
+        }
 
         navigationPanel.classList.remove("active");
         menuBackdrop.classList.remove("active");
@@ -107,19 +160,46 @@ document.addEventListener("DOMContentLoaded", function () {
 
         document.body.classList.remove("menu-open");
 
+        menuToggle.setAttribute("aria-expanded", "false");
+        navigationPanel.setAttribute("aria-hidden", "true");
+
     }
 
     if (menuToggle && navigationPanel && menuBackdrop) {
 
-        menuToggle.addEventListener("click", openMenu);
+        // Initial accessibility state
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        navigationPanel.setAttribute("aria-hidden", "true");
+
+        // Open menu
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navigationPanel.classList.contains("active");
+
+            if (isOpen) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+
+        });
+
+        // Close button
 
         if (menuClose) {
+
             menuClose.addEventListener("click", closeMenu);
+
         }
+
+        // Close when backdrop is clicked
 
         menuBackdrop.addEventListener("click", closeMenu);
 
-        // CLOSE MENU AFTER CLICKING A LINK
+        // Close after selecting a navigation link
 
         navigationPanel.querySelectorAll("a").forEach(link => {
 
@@ -127,13 +207,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         });
 
-        // CLOSE MENU USING ESCAPE KEY
+        // Close using Escape key
 
         document.addEventListener("keydown", function (event) {
 
-            if (event.key === "Escape") {
+            if (
+                event.key === "Escape" &&
+                navigationPanel.classList.contains("active")
+            ) {
 
                 closeMenu();
+                menuToggle.focus();
 
             }
 
@@ -143,7 +227,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // =========================================
-    // FOOTER YEAR
+    // FOOTER COPYRIGHT YEAR
     // =========================================
 
     const currentYear = document.getElementById("currentYear");
@@ -153,5 +237,18 @@ document.addEventListener("DOMContentLoaded", function () {
         currentYear.textContent = new Date().getFullYear();
 
     }
+
+
+    // =========================================
+    // EXTERNAL CONTACT LINKS
+    // =========================================
+
+    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+        link.setAttribute("aria-label", "Call Savannah Table");
+    });
+
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+        link.setAttribute("aria-label", "Email Savannah Table");
+    });
 
 });

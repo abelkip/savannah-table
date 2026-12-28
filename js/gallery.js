@@ -6,7 +6,10 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     const filterButtons = document.querySelectorAll(".gallery-filter");
-    const galleryItems = document.querySelectorAll(".gallery-item");
+    const galleryItems = Array.from(
+        document.querySelectorAll(".gallery-item")
+    );
+
     const emptyMessage = document.getElementById("galleryEmptyMessage");
 
     const lightbox = document.getElementById("galleryLightbox");
@@ -19,24 +22,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let visibleItems = [];
     let currentIndex = 0;
+    let previouslyFocusedElement = null;
+    let previousBodyOverflow = "";
+
+    /* =========================================
+       GET VISIBLE GALLERY ITEMS
+    ========================================= */
+
+    function updateVisibleItems() {
+
+        visibleItems = galleryItems.filter(function (item) {
+            return !item.hidden &&
+                window.getComputedStyle(item).display !== "none";
+        });
+
+        if (emptyMessage) {
+            emptyMessage.classList.toggle(
+                "show",
+                visibleItems.length === 0
+            );
+
+            emptyMessage.setAttribute(
+                "aria-hidden",
+                visibleItems.length === 0 ? "false" : "true"
+            );
+        }
+
+        return visibleItems;
+    }
 
 
     /* =========================================
        FILTER GALLERY
     ========================================= */
-
-    function updateVisibleItems() {
-
-        visibleItems = Array.from(galleryItems).filter(function (item) {
-            return item.style.display !== "none";
-        });
-
-        if (emptyMessage) {
-            emptyMessage.style.display =
-                visibleItems.length === 0 ? "block" : "none";
-        }
-    }
-
 
     filterButtons.forEach(function (button) {
 
@@ -45,23 +63,28 @@ document.addEventListener("DOMContentLoaded", function () {
             const selectedCategory = button.dataset.filter;
 
             filterButtons.forEach(function (filter) {
-                filter.classList.remove("active");
-            });
 
-            button.classList.add("active");
+                const isActive = filter === button;
+
+                filter.classList.toggle("active", isActive);
+
+                filter.setAttribute(
+                    "aria-pressed",
+                    isActive ? "true" : "false"
+                );
+
+            });
 
             galleryItems.forEach(function (item) {
 
                 const itemCategory = item.dataset.category;
 
-                if (
+                const shouldShow =
                     selectedCategory === "all" ||
-                    itemCategory === selectedCategory
-                ) {
-                    item.style.display = "";
-                } else {
-                    item.style.display = "none";
-                }
+                    itemCategory === selectedCategory;
+
+                item.hidden = !shouldShow;
+                item.style.display = shouldShow ? "" : "none";
 
             });
 
@@ -73,37 +96,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       OPEN LIGHTBOX
-    ========================================= */
-
-    function openLightbox(index) {
-
-        updateVisibleItems();
-
-        if (!lightbox || visibleItems.length === 0) {
-            return;
-        }
-
-        currentIndex = index;
-
-        showLightboxImage();
-
-        lightbox.classList.add("active");
-        lightbox.setAttribute("aria-hidden", "false");
-
-        document.body.style.overflow = "hidden";
-
-    }
-
-
-    /* =========================================
        DISPLAY LIGHTBOX IMAGE
     ========================================= */
 
     function showLightboxImage() {
 
-        if (!visibleItems.length) {
+        if (
+            !visibleItems.length ||
+            !lightboxImage
+        ) {
             return;
+        }
+
+        if (currentIndex < 0) {
+            currentIndex = visibleItems.length - 1;
+        }
+
+        if (currentIndex >= visibleItems.length) {
+            currentIndex = 0;
         }
 
         const selectedItem = visibleItems[currentIndex];
@@ -114,17 +124,19 @@ document.addEventListener("DOMContentLoaded", function () {
             ".gallery-item-overlay h3"
         );
 
-        if (!image || !lightboxImage) {
+        if (!image) {
             return;
         }
 
-        lightboxImage.src = image.src;
-        lightboxImage.alt = image.alt;
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt || "";
 
         if (lightboxCaption) {
+
             lightboxCaption.textContent = heading
                 ? heading.textContent.trim()
                 : image.alt;
+
         }
 
         if (previousButton) {
@@ -139,21 +151,98 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       GALLERY ITEM CLICK EVENTS
+       OPEN LIGHTBOX
+    ========================================= */
+
+    function openLightbox(index, triggerElement) {
+
+        if (!lightbox) {
+            return;
+        }
+
+        updateVisibleItems();
+
+        if (visibleItems.length === 0) {
+            return;
+        }
+
+        if (index < 0 || index >= visibleItems.length) {
+            return;
+        }
+
+        currentIndex = index;
+
+        previouslyFocusedElement =
+            triggerElement || document.activeElement;
+
+        previousBodyOverflow = document.body.style.overflow;
+
+        showLightboxImage();
+
+        lightbox.classList.add("active");
+
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        if (closeButton) {
+            closeButton.focus();
+        }
+
+    }
+
+
+    /* =========================================
+       GALLERY ITEM EVENTS
     ========================================= */
 
     galleryItems.forEach(function (item) {
 
         item.addEventListener("click", function (event) {
 
-            if (event.target.closest("a")) {
+            const viewButton = event.target.closest(".gallery-view");
+
+            if (
+                event.target.closest("a") ||
+                event.target.closest("button") && !viewButton
+            ) {
                 return;
             }
+
+            updateVisibleItems();
 
             const index = visibleItems.indexOf(item);
 
             if (index !== -1) {
-                openLightbox(index);
+
+                openLightbox(
+                    index,
+                    viewButton || item
+                );
+
+            }
+
+        });
+
+        /* Keyboard support for gallery items */
+
+        item.addEventListener("keydown", function (event) {
+
+            if (
+                event.target !== item ||
+                (event.key !== "Enter" && event.key !== " ")
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+
+            updateVisibleItems();
+
+            const index = visibleItems.indexOf(item);
+
+            if (index !== -1) {
+                openLightbox(index, item);
             }
 
         });
@@ -171,11 +260,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        currentIndex++;
-
-        if (currentIndex >= visibleItems.length) {
-            currentIndex = 0;
-        }
+        currentIndex =
+            (currentIndex + 1) % visibleItems.length;
 
         showLightboxImage();
 
@@ -192,11 +278,9 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        currentIndex--;
-
-        if (currentIndex < 0) {
-            currentIndex = visibleItems.length - 1;
-        }
+        currentIndex =
+            (currentIndex - 1 + visibleItems.length) %
+            visibleItems.length;
 
         showLightboxImage();
 
@@ -209,14 +293,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function closeLightbox() {
 
-        if (!lightbox) {
+        if (!lightbox || !lightbox.classList.contains("active")) {
             return;
         }
 
         lightbox.classList.remove("active");
+
         lightbox.setAttribute("aria-hidden", "true");
 
-        document.body.style.overflow = "";
+        document.body.style.overflow = previousBodyOverflow;
+
+        if (previouslyFocusedElement &&
+            document.contains(previouslyFocusedElement)) {
+
+            previouslyFocusedElement.focus();
+
+        }
+
+        previouslyFocusedElement = null;
+
+        if (lightboxImage) {
+            lightboxImage.removeAttribute("src");
+        }
 
     }
 
@@ -226,20 +324,35 @@ document.addEventListener("DOMContentLoaded", function () {
     ========================================= */
 
     if (closeButton) {
-        closeButton.addEventListener("click", closeLightbox);
+
+        closeButton.addEventListener(
+            "click",
+            closeLightbox
+        );
+
     }
 
     if (nextButton) {
-        nextButton.addEventListener("click", showNextImage);
+
+        nextButton.addEventListener(
+            "click",
+            showNextImage
+        );
+
     }
 
     if (previousButton) {
-        previousButton.addEventListener("click", showPreviousImage);
+
+        previousButton.addEventListener(
+            "click",
+            showPreviousImage
+        );
+
     }
 
 
     /* =========================================
-       LIGHTBOX BACKDROP CLICK
+       BACKDROP CLICK
     ========================================= */
 
     if (lightbox) {
@@ -256,25 +369,81 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =========================================
-       KEYBOARD CONTROLS
+       KEYBOARD NAVIGATION
     ========================================= */
 
     document.addEventListener("keydown", function (event) {
 
-        if (!lightbox || !lightbox.classList.contains("active")) {
+        if (
+            !lightbox ||
+            !lightbox.classList.contains("active")
+        ) {
             return;
         }
 
-        if (event.key === "Escape") {
-            closeLightbox();
-        }
+        switch (event.key) {
 
-        if (event.key === "ArrowRight") {
-            showNextImage();
-        }
+            case "Escape":
 
-        if (event.key === "ArrowLeft") {
-            showPreviousImage();
+                event.preventDefault();
+                closeLightbox();
+
+                break;
+
+            case "ArrowRight":
+
+                event.preventDefault();
+                showNextImage();
+
+                break;
+
+            case "ArrowLeft":
+
+                event.preventDefault();
+                showPreviousImage();
+
+                break;
+
+            case "Tab": {
+
+                const focusableElements = Array.from(
+                    lightbox.querySelectorAll(
+                        'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+                    )
+                ).filter(function (element) {
+                    return element.offsetParent !== null;
+                });
+
+                if (!focusableElements.length) {
+                    break;
+                }
+
+                const firstElement = focusableElements[0];
+                const lastElement =
+                    focusableElements[focusableElements.length - 1];
+
+                if (
+                    event.shiftKey &&
+                    document.activeElement === firstElement
+                ) {
+
+                    event.preventDefault();
+                    lastElement.focus();
+
+                } else if (
+                    !event.shiftKey &&
+                    document.activeElement === lastElement
+                ) {
+
+                    event.preventDefault();
+                    firstElement.focus();
+
+                }
+
+                break;
+
+            }
+
         }
 
     });
@@ -283,6 +452,15 @@ document.addEventListener("DOMContentLoaded", function () {
     /* =========================================
        INITIALIZE GALLERY
     ========================================= */
+
+    filterButtons.forEach(function (button) {
+
+        button.setAttribute(
+            "aria-pressed",
+            button.classList.contains("active") ? "true" : "false"
+        );
+
+    });
 
     updateVisibleItems();
 
