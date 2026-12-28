@@ -7,33 +7,53 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-    <title>Savannah Table Kenya | A Taste Worth Gathering For</title>
+    <title>Savannah Table Kenya | Restaurant, Fine Dining & African Cuisine</title>
 
-    <meta name="description" content="Welcome to Savannah Table Kenya. Enjoy delicious African cuisine, grilled delicacies and exceptional dining experiences. Explore our menu and reserve your table.">
+    <meta name="description" content="Discover Savannah Table Kenya, a destination for exceptional dining, delicious African cuisine, grilled delicacies and memorable hospitality. Explore our menu and reserve your table.">
 
-    <meta name="keywords" content="Savannah Table Kenya, restaurant, African cuisine, grilled food, dining, restaurant reservations, food">
+    <meta name="keywords" content="Savannah Table Kenya, restaurants in Kenya, best restaurants in Kenya, African restaurant, Kenyan cuisine, fine dining Kenya, grilled food, dining experience, restaurant reservations, events and dining">
 
     <meta name="author" content="Savannah Table Kenya">
 
     <meta name="theme-color" content="#45251B">
 
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large">
 
     <link rel="canonical" href="https://savannah-table-kenya.netlify.app/">
 
-    <!-- OPEN GRAPH -->
+    <!-- FAVICON -->
+
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+    <link rel="apple-touch-icon" href="assets/images/logo.png">
+
+    <!-- OPEN GRAPH / FACEBOOK -->
 
     <meta property="og:type" content="website">
 
-    <meta property="og:title" content="Savannah Table Kenya | A Taste Worth Gathering For">
+    <meta property="og:title" content="Savannah Table Kenya | Exceptional Dining & Hospitality">
 
-    <meta property="og:description" content="Discover unforgettable flavours, freshly prepared dishes and beautiful dining experiences at Savannah Table Kenya.">
+    <meta property="og:description" content="Experience delicious African cuisine, grilled delicacies and unforgettable dining moments at Savannah Table Kenya.">
 
     <meta property="og:url" content="https://savannah-table-kenya.netlify.app/">
 
     <meta property="og:site_name" content="Savannah Table Kenya">
 
+    <meta property="og:locale" content="en_KE">
+
     <meta property="og:image" content="https://savannah-table-kenya.netlify.app/assets/images/grilled.jpg">
+
+    <meta property="og:image:alt" content="Delicious grilled cuisine at Savannah Table Kenya">
+
+    <!-- TWITTER / X -->
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta name="twitter:title" content="Savannah Table Kenya | Restaurant & Fine Dining">
+
+    <meta name="twitter:description" content="Discover exceptional African cuisine and memorable dining experiences at Savannah Table Kenya.">
+
+    <meta name="twitter:image" content="https://savannah-table-kenya.netlify.app/assets/images/grilled.jpg">
 
     <!-- GOOGLE FONTS -->
 
@@ -47,7 +67,40 @@
 
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- RESTAURANT STRUCTURED DATA -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "@id": "https://savannah-table-kenya.netlify.app/#restaurant",
+        "name": "Savannah Table",
+        "url": "https://savannah-table-kenya.netlify.app/",
+        "logo": "https://savannah-table-kenya.netlify.app/assets/images/logo.png",
+        "image": [
+            "https://savannah-table-kenya.netlify.app/assets/images/grilled.jpg",
+            "https://savannah-table-kenya.netlify.app/assets/images/steak.jpg"
+        ],
+        "description": "Savannah Table Kenya offers African cuisine, grilled delicacies and memorable dining experiences.",
+        "telephone": "+254103684674",
+        "email": "info@savannahtable.ke",
+        "servesCuisine": [
+            "African",
+            "Kenyan"
+        ],
+        "acceptsReservations": true,
+        "hasMenu": "https://savannah-table-kenya.netlify.app/menu.html",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+254708711295",
+            "contactType": "reservations",
+            "contactOption": "https://wa.me/254708711295"
+        }
+    }
+    </script>
+
 </head>
+
 
 <body>
 
@@ -88,20 +141,18 @@
         <div class="hero-overlay" aria-hidden="true"></div>
 
 
-        <!-- =====================================
-             HEADER
-        ====================================== -->
+        <!-- HEADER -->
 
         <header class="main-header">
 
-            <!-- LOGO -->
+            <!-- SAVANNAH TABLE LOGO -->
 
             <a href="index.html"
                class="logo"
                aria-label="Savannah Table homepage">
 
                 <img src="assets/images/logo.png"
-                     alt="Savannah Table Restaurant"
+                     alt="Savannah Table Kenya restaurant logo"
                      fetchpriority="high">
 
             </a>
@@ -125,9 +176,7 @@
         </header>
 
 
-        <!-- =====================================
-             NAVIGATION
-        ====================================== -->
+        <!-- NAVIGATION BACKDROP -->
 
         <div class="menu-backdrop"
              id="menuBackdrop"
@@ -135,12 +184,12 @@
         </div>
 
 
+        <!-- NAVIGATION -->
+
         <nav class="navigation-panel"
              id="navigationPanel"
              aria-label="Main navigation"
              aria-hidden="true">
-
-            <!-- NAVIGATION HEADER -->
 
             <div class="menu-header">
 
@@ -210,9 +259,7 @@
         </nav>
 
 
-        <!-- =====================================
-             HERO CONTENT
-        ====================================== -->
+        <!-- HERO CONTENT -->
 
         <div class="hero-content">
 
@@ -266,9 +313,7 @@
         </div>
 
 
-        <!-- =====================================
-             SLIDESHOW INDICATORS
-        ====================================== -->
+        <!-- SLIDESHOW INDICATORS -->
 
         <div class="slide-indicators"
              id="slideIndicators"
@@ -308,9 +353,7 @@
         </div>
 
 
-        <!-- =====================================
-             SCROLL INDICATOR
-        ====================================== -->
+        <!-- SCROLL INDICATOR -->
 
         <div class="scroll-indicator" aria-hidden="true">
 
@@ -321,9 +364,7 @@
         </div>
 
 
-        <!-- =====================================
-             FOOTER
-        ====================================== -->
+        <!-- FOOTER -->
 
         <footer class="hero-footer">
 
@@ -341,9 +382,7 @@
     </section>
 
 
-    <!-- =====================================
-         FLOATING WHATSAPP BUTTON
-    ====================================== -->
+    <!-- FLOATING WHATSAPP BUTTON -->
 
     <a href="https://wa.me/254708711295"
        class="whatsapp-float"
@@ -362,9 +401,7 @@
     </a>
 
 
-    <!-- =====================================
-         JAVASCRIPT
-    ====================================== -->
+    <!-- JAVASCRIPT -->
 
     <script src="js/script.js"></script>
 
